@@ -1,0 +1,23 @@
+2026-11-30 22:14:54 | INFO    | run_pipeline | Starting FULL Phase-1 Pipeline for Telugu (te), target=100 MB
+2026-11-30 22:14:54 | INFO    | run_pipeline | --- Starting: Unit Tests (pytest tests/) ---
+2026-11-30 22:14:56 | INFO    | run_pipeline | Unit tests passed: 20/20 in 1.5s
+2026-11-30 22:14:56 | INFO    | run_pipeline | --- Starting: 01. Corpus Acquisition & Extraction ---
+2026-11-30 22:15:06 | INFO    | run_pipeline | Completed: 01. Corpus Acquisition & Extraction in 9.9s
+2026-11-30 22:15:06 | INFO    | run_pipeline | --- Starting: 02. Encoding & LF Standardization ---
+2026-11-30 22:15:33 | INFO    | run_pipeline | Completed: 02. Encoding & LF Standardization in 27.3s
+2026-11-30 22:15:33 | INFO    | run_pipeline | --- Starting: 03. Baseline TTC & Coverage (Raw) ---
+2026-11-30 22:15:39 | INFO    | run_pipeline | Completed: 03. Baseline TTC & Coverage (Raw) in 5.9s
+2026-11-30 22:15:39 | INFO    | run_pipeline | --- Starting: 04. Automated Noise Diagnosis ---
+2026-11-30 22:16:44 | INFO    | run_pipeline | Completed: 04. Automated Noise Diagnosis in 64.9s
+2026-11-30 22:16:44 | INFO    | run_pipeline | --- Starting: 05. Iterative Cleaning & Clean TTC ---
+2026-11-30 22:17:47 | INFO    | run_pipeline | Completed: 05. Iterative Cleaning & Clean TTC in 63.4s
+2026-11-30 22:17:47 | INFO    | run_pipeline | --- Starting: 06. Rule-Based Sentence Segmentation ---
+2026-11-30 22:18:05 | INFO    | run_pipeline | Completed: 06. Rule-Based Sentence Segmentation in 17.1s
+2026-11-30 22:18:05 | INFO    | run_pipeline | --- Starting: 07. Length Analysis & 300-DPI Plots ---
+2026-11-30 22:18:38 | INFO    | run_pipeline | Completed: 07. Length Analysis & 300-DPI Plots in 33.2s
+2026-11-30 22:18:38 | INFO    | run_pipeline | --- Starting: 08. Scientific Report Generation ---
+2026-11-30 22:18:43 | INFO    | run_pipeline | Completed: 08. Scientific Report Generation in 5.6s
+2026-11-30 22:18:43 | INFO    | run_pipeline | === PIPELINE COMPLETE (FULL) in 228.9s ===
+2026-11-30 22:18:43 | INFO    | run_pipeline | Final corpus: C:\Users\hp\.gemini\antigravity\scratch\nlp-el-phase1\data\final\corpus_sentences_clean.txt
+2026-11-30 22:18:43 | INFO    | run_pipeline | HTML Report:  C:\Users\hp\.gemini\antigravity\scratch\nlp-el-phase1\report\Phase1_Final_Report.html
+2026-11-30 22:18:43 | INFO    | run_pipeline | MD Report:    C:\Users\hp\.gemini\antigravity\scratch\nlp-el-phase1\report\Phase1_Final_Report.md

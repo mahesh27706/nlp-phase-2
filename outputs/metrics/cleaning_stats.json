@@ -1,0 +1,14 @@
+{
+  "input_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\data\\standardized\\corpus_utf8_lf.txt",
+  "output_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\data\\cleaned\\corpus_clean_paragraphs.txt",
+  "initial_lines": 240850,
+  "initial_bytes": 104858267,
+  "dropped_empty_after_noise_strip": 5,
+  "dropped_low_indic_script_ratio": 19124,
+  "dropped_exact_duplicates": 49773,
+  "kept_lines": 171948,
+  "kept_bytes": 92701377,
+  "nfc_normalized_lines": 2,
+  "retention_lines_pct": 71.39,
+  "retention_bytes_pct": 88.41
+}

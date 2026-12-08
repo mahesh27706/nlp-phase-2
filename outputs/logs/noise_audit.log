@@ -1,0 +1,1 @@
+2026-11-30 22:16:44 | INFO    | 04_diagnose_noise | Noise audit complete: attached_punct=994,926 (19.5702%), latin=196,149, dup_lines=51,204, non_nfc=2

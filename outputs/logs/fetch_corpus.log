@@ -1,0 +1,4 @@
+2026-11-30 22:14:57 | INFO    | 01_fetch_corpus | Verified extract_to_plain_text on HTML, XML, and DOCX samples.
+2026-11-30 22:14:57 | INFO    | 01_fetch_corpus | Downloading single Parquet shard wikimedia/wikipedia/20231101.te/train-00001-of-00002.parquet ...
+2026-11-30 22:14:58 | INFO    | 01_fetch_corpus | Loaded shard 20231101.te/train-00001-of-00002.parquet (92.97 MB compressed, 43,927 articles).
+2026-11-30 22:15:06 | INFO    | 01_fetch_corpus | Acquired 100.001 MB (240,850 Wikipedia + 0 Web/News paragraphs).

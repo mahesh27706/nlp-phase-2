@@ -1,0 +1,14 @@
+{
+  "raw": {
+    "alpha": 1.0507,
+    "r_squared": 0.9953,
+    "intercept": 5.9024,
+    "fitted_points": 50000
+  },
+  "clean": {
+    "alpha": 1.0812,
+    "r_squared": 0.9919,
+    "intercept": 5.975,
+    "fitted_points": 50000
+  }
+}

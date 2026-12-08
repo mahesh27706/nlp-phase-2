@@ -1,0 +1,7 @@
+corpus_raw.txt
+corpus_clean_paragraphs.txt
+corpus_sentences_clean.txt
+train.txt
+fasttext_sg.model
+fasttext_sg.model.wv.vectors_ngrams.npy
+corpus_utf8_lf.txt

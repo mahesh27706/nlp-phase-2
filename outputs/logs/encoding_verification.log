@@ -1,0 +1,43 @@
+========================================================================
+STEP 2: FILE TYPE, ENCODING & LINE-ENDING STANDARDIZATION (UNIX TOOLS)
+Timestamp: 2026-11-30T16:45:07Z
+========================================================================
+
+[Tool Versions]
+file-5.48
+iconv (GNU libiconv 1.19)
+dos2unix 7.5.6 (2026-05-28)
+
+------------------------------------------------------------------------
+[Part A] Synthetic UTF-16LE + CRLF Conversion Demonstration
+------------------------------------------------------------------------
+$ file -i data/raw/encoding_demo_utf16_crlf.txt
+data/raw/encoding_demo_utf16_crlf.txt: text/plain; charset=utf-16le
+$ file data/raw/encoding_demo_utf16_crlf.txt
+data/raw/encoding_demo_utf16_crlf.txt: Unicode text, UTF-16, little-endian text, with CRLF line terminators
+$ iconv -f UTF-16 -t UTF-8 data/raw/encoding_demo_utf16_crlf.txt > data/raw/encoding_demo_utf8.txt
+$ dos2unix data/raw/encoding_demo_utf8.txt
+dos2unix: converting file data/raw/encoding_demo_utf8.txt to Unix format...
+$ file -i data/raw/encoding_demo_utf8.txt
+data/raw/encoding_demo_utf8.txt: text/plain; charset=utf-8
+$ file data/raw/encoding_demo_utf8.txt
+data/raw/encoding_demo_utf8.txt: Unicode text, UTF-8 text
+
+------------------------------------------------------------------------
+[Part B] Target Corpus Standardization: data/raw/corpus_raw.txt -> data/standardized/corpus_utf8_lf.txt
+------------------------------------------------------------------------
+Before Bytes: 104858267 | Before Lines: 240850
+$ file -i data/raw/corpus_raw.txt
+data/raw/corpus_raw.txt: text/plain; charset=utf-8
+$ file data/raw/corpus_raw.txt
+data/raw/corpus_raw.txt: Unicode text, UTF-8 text, with very long lines (1422)
+Detected utf-8; normalizing via iconv -f UTF-8 -t UTF-8 ...
+$ dos2unix data/standardized/corpus_utf8_lf.txt
+dos2unix: converting file data/standardized/corpus_utf8_lf.txt to Unix format...
+$ file -i data/standardized/corpus_utf8_lf.txt
+data/standardized/corpus_utf8_lf.txt: text/plain; charset=utf-8
+$ file data/standardized/corpus_utf8_lf.txt
+data/standardized/corpus_utf8_lf.txt: Unicode text, UTF-8 text, with very long lines (1422)
+After Bytes: 104858267 | After Lines: 240850
+BOM Check: e0b0a8
+Status: VERIFIED UTF-8 + LF ONLY

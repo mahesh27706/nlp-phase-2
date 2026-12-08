@@ -1,0 +1,215 @@
+# ==============================================================================
+# NLP Experiential Learning Project — Phase 1 Configuration
+# All pipeline scripts read from this central YAML file (no hardcoded language).
+# ==============================================================================
+
+project:
+  title: "NLP Experiential Learning Project — Phase 1: Indian Language Corpus Acquisition, Cleaning, Segmentation, and Statistical Linguistic Analysis"
+  short_title: "Phase 1: Telugu Corpus Engineering & Statistical Analysis"
+  team_members:
+    - name: "Team Member 1"
+      usn: "USN_PLACEHOLDER_1"
+    - name: "Team Member 2"
+      usn: "USN_PLACEHOLDER_2"
+    - name: "Team Member 3"
+      usn: "USN_PLACEHOLDER_3"
+    - name: "Team Member 4"
+      usn: "USN_PLACEHOLDER_4"
+
+language:
+  name: "Telugu"
+  iso_639_1: "te"
+  iso_639_3: "tel"
+  script_name: "Telugu"
+  unicode_block_start: "0C00"
+  unicode_block_end: "0C7F"
+  # Native script digits (Telugu: ౦-౯)
+  native_digits_start: "0C66"
+  native_digits_end: "0C6F"
+  # Primary sentence-ending punctuation marks
+  sentence_terminators:
+    - "."
+    - "?"
+    - "!"
+  # Optional secondary terminators normalized or handled if encountered in mixed Indic web text
+  secondary_terminators:
+    - "।"
+    - "॥"
+
+corpus:
+  # Target sizes in megabytes (MB = 1024 * 1024 bytes)
+  full_size_mb: 100
+  sample_size_mb: 5
+  # Balanced acquisition ratio across primary streaming sources
+  sources:
+    wikipedia:
+      dataset: "wikimedia/wikipedia"
+      config_prefix: "20231101"
+      # Single ~97.5 MB Parquet shard (avoids multi-GB full dataset downloads)
+      parquet_shard: "20231101.te/train-00001-of-00002.parquet"
+      weight: 1.00
+    indiccorp:
+      primary_dataset: "ai4bharat/IndicCorpV2"
+      primary_config: "indiccorp_v2"
+      primary_split: "tel_Telu"
+      fallback_dataset: "ai4bharat/sangraha"
+      fallback_config: "verified"
+      weight: 0.00
+  min_paragraph_chars: 25
+
+cleaning:
+  # Keep lines where at least 80% of alphabetic characters belong to the target Indic script
+  min_indic_alpha_ratio: 0.80
+  # Minimum alphabetic characters in a line to evaluate script ratio reliably
+  min_alpha_chars_for_line: 3
+  # Remove standalone numerals from lexical Type-Token counts (preserved in Phase-2 sentence corpus)
+  exclude_numbers_from_lexical_metrics: true
+  # Deduplicate exact duplicate paragraphs
+  deduplicate_paragraphs: true
+
+segmentation:
+  min_sentence_chars: 3
+  min_sentence_alpha_chars: 2
+  # Abbreviations/honorifics that must NOT trigger a sentence split on trailing '.'
+  abbreviations:
+    # Common Latin-script abbreviations appearing in Telugu/mixed prose
+    - "Dr"
+    - "Prof"
+    - "Mr"
+    - "Mrs"
+    - "Ms"
+    - "Sri"
+    - "Smt"
+    - "St"
+    - "No"
+    - "Rs"
+    - "vs"
+    - "etc"
+    - "e.g"
+    - "i.e"
+    - "U.S"
+    - "U.K"
+    - "A.P"
+    - "T.S"
+    - "Jr"
+    - "Sr"
+    - "Ltd"
+    - "Pvt"
+    - "Inc"
+    - "Fig"
+    - "Vol"
+    - "Ed"
+    - "Jan"
+    - "Feb"
+    - "Mar"
+    - "Apr"
+    - "Aug"
+    - "Sept"
+    - "Oct"
+    - "Nov"
+    - "Dec"
+    # Native Telugu abbreviations and honorifics
+    - "డా"
+    - "ప్రొ"
+    - "శ్రీ"
+    - "శ్రీమతి"
+    - "కీ.శే"
+    - "క్రీ.శ"
+    - "క్రీ.పూ"
+    - "కి.మీ"
+    - "సె.మీ"
+    - "మి.మీ"
+    - "నెం"
+    - "రూ"
+    - "సం"
+    - "ఉదా"
+    - "మొ"
+    - "ఇ.త్యా"
+    - "పే"
+
+fonts:
+  noto_font_filename: "NotoSansTelugu-Regular.ttf"
+  noto_font_family: "Noto Sans Telugu"
+  download_urls:
+    - "https://github.com/notofonts/noto-fonts/raw/main/hinted/ttf/NotoSansTelugu/NotoSansTelugu-Regular.ttf"
+    - "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosanstelugu/NotoSansTelugu-Regular.ttf"
+
+paths:
+  raw_corpus: "data/raw/corpus_raw.txt"
+  standardized_corpus: "data/standardized/corpus_utf8_lf.txt"
+  cleaned_corpus: "data/cleaned/corpus_clean_paragraphs.txt"
+  final_corpus: "data/final/corpus_sentences_clean.txt"
+  metrics_dir: "outputs/metrics"
+  logs_dir: "outputs/logs"
+  plots_dir: "outputs/plots"
+  fonts_dir: "outputs/fonts"
+  report_md: "report/Phase1_Final_Report.md"
+  report_html: "report/Phase1_Final_Report.html"
+
+phase2:
+  seed: 42
+  paths:
+    splits_dir: "data/phase2/splits"
+    ner_data_dir: "data/phase2/ner"
+    models_dir: "models/phase2"
+    metrics_dir: "outputs/phase2/metrics"
+    plots_dir: "outputs/phase2/plots"
+    logs_dir: "outputs/phase2/logs"
+    report_md: "report/Phase2_Final_Report.md"
+    report_html: "report/Phase2_Final_Report.html"
+    report_pdf: "report/Phase2_Final_Report.pdf"
+  splits:
+    train_ratio: 0.90
+    val_ratio: 0.05
+    test_ratio: 0.05
+    min_tokens_per_sentence: 3
+  tokenizer:
+    vocab_size: 16000
+    character_coverage: 0.9995
+    eval_sample_sentences: 10000
+  embeddings:
+    vector_size: 128
+    window: 5
+    min_count: 5
+    epochs: 5
+    fasttext_min_n: 2
+    fasttext_max_n: 5
+    workers: 12
+  language_models:
+    max_train_sentences: 150000
+    max_val_sentences: 5000
+    max_test_sentences: 5000
+    max_seq_len: 48
+    batch_size: 64
+    lstm:
+      embed_dim: 128
+      hidden_dim: 256
+      num_layers: 2
+      dropout: 0.2
+      epochs: 4
+      lr: 0.004
+    transformer:
+      d_model: 160
+      n_heads: 4
+      n_layers: 3
+      d_ff: 480
+      dropout: 0.1
+      epochs: 4
+      lr: 0.0025
+    generation_prompts:
+      - "తెలంగాణ రాష్ట్రంలో"
+      - "భారతదేశ చరిత్రలో"
+      - "ఈ గ్రామం"
+      - "తెలుగు భాష"
+  ner:
+    dataset_name: "ai4bharat/naamapadam"
+    dataset_config: "te"
+    fallback_dataset: "unimorph_or_wikiann"
+    max_train_sentences: 15000
+    max_val_sentences: 2000
+    max_test_sentences: 2000
+    hidden_dim: 128
+    batch_size: 64
+    epochs: 5
+    lr: 0.002
+    corpus_inference_sample: 15000

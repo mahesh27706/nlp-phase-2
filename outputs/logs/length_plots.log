@@ -1,0 +1,4 @@
+2026-11-30 22:18:09 | INFO    | 07_length_analysis_plots | Using Indic font: C:\Users\hp\.gemini\antigravity\scratch\nlp-el-phase1\outputs\fonts\NotoSansTelugu-Regular.ttf
+2026-11-30 22:18:09 | INFO    | 07_length_analysis_plots | Configured matplotlib fonts: DejaVu Sans (UI) + Noto Sans Telugu (Indic labels)
+2026-11-30 22:18:26 | INFO    | 07_length_analysis_plots | Word len mean: 6.82 code points vs 3.36 aksharas (ratio=2.03x) | Sent len mean: 9.84 words
+2026-11-30 22:18:37 | INFO    | 07_length_analysis_plots | Generated 6 high-DPI plots in C:\Users\hp\.gemini\antigravity\scratch\nlp-el-phase1\outputs\plots

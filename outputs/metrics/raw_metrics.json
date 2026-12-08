@@ -1,0 +1,365 @@
+{
+  "mode": "raw",
+  "output_prefix": "raw",
+  "input_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\data\\standardized\\corpus_utf8_lf.txt",
+  "total_lines": 240850,
+  "total_tokens_N": 5083890,
+  "vocab_size_V": 770009,
+  "ttr": 0.151461,
+  "root_ttr": 341.5055,
+  "hapax_legomena": {
+    "count": 529615,
+    "pct_of_vocab": 68.7804
+  },
+  "dis_legomena": {
+    "count": 93027,
+    "pct_of_vocab": 12.0813
+  },
+  "coverage_thresholds": {
+    "10": {
+      "target_coverage_pct": 10,
+      "types_required": 32,
+      "vocab_pct": 0.0042,
+      "actual_coverage_pct": 10.1431
+    },
+    "25": {
+      "target_coverage_pct": 25,
+      "types_required": 303,
+      "vocab_pct": 0.0394,
+      "actual_coverage_pct": 25.0168
+    },
+    "50": {
+      "target_coverage_pct": 50,
+      "types_required": 3278,
+      "vocab_pct": 0.4257,
+      "actual_coverage_pct": 50.003
+    },
+    "75": {
+      "target_coverage_pct": 75,
+      "types_required": 37987,
+      "vocab_pct": 4.9333,
+      "actual_coverage_pct": 75.0
+    },
+    "90": {
+      "target_coverage_pct": 90,
+      "types_required": 261620,
+      "vocab_pct": 33.9762,
+      "actual_coverage_pct": 90.0
+    },
+    "95": {
+      "target_coverage_pct": 95,
+      "types_required": 515815,
+      "vocab_pct": 66.9882,
+      "actual_coverage_pct": 95.0
+    },
+    "99": {
+      "target_coverage_pct": 99,
+      "types_required": 719171,
+      "vocab_pct": 93.3977,
+      "actual_coverage_pct": 99.0
+    }
+  },
+  "top_50_words": [
+    {
+      "rank": 1,
+      "word": "ఈ",
+      "frequency": 52976,
+      "relative_pct": 1.042
+    },
+    {
+      "rank": 2,
+      "word": "ఉంది.",
+      "frequency": 42280,
+      "relative_pct": 0.8316
+    },
+    {
+      "rank": 3,
+      "word": "నుండి",
+      "frequency": 31635,
+      "relative_pct": 0.6223
+    },
+    {
+      "rank": 4,
+      "word": "-",
+      "frequency": 23349,
+      "relative_pct": 0.4593
+    },
+    {
+      "rank": 5,
+      "word": "ఒక",
+      "frequency": 23084,
+      "relative_pct": 0.4541
+    },
+    {
+      "rank": 6,
+      "word": "10",
+      "frequency": 20878,
+      "relative_pct": 0.4107
+    },
+    {
+      "rank": 7,
+      "word": "ఉన్నాయి.",
+      "frequency": 18440,
+      "relative_pct": 0.3627
+    },
+    {
+      "rank": 8,
+      "word": "5",
+      "frequency": 18015,
+      "relative_pct": 0.3544
+    },
+    {
+      "rank": 9,
+      "word": "లో",
+      "frequency": 17695,
+      "relative_pct": 0.3481
+    },
+    {
+      "rank": 10,
+      "word": "కూడా",
+      "frequency": 17691,
+      "relative_pct": 0.348
+    },
+    {
+      "rank": 11,
+      "word": "కిలోమీటర్ల",
+      "frequency": 17380,
+      "relative_pct": 0.3419
+    },
+    {
+      "rank": 12,
+      "word": "దూరంలో",
+      "frequency": 17173,
+      "relative_pct": 0.3378
+    },
+    {
+      "rank": 13,
+      "word": "ఆ",
+      "frequency": 14887,
+      "relative_pct": 0.2928
+    },
+    {
+      "rank": 14,
+      "word": "జిల్లా",
+      "frequency": 14683,
+      "relative_pct": 0.2888
+    },
+    {
+      "rank": 15,
+      "word": "గ్రామం",
+      "frequency": 13291,
+      "relative_pct": 0.2614
+    },
+    {
+      "rank": 16,
+      "word": "గ్రామంలో",
+      "frequency": 13216,
+      "relative_pct": 0.26
+    },
+    {
+      "rank": 17,
+      "word": "ఇది",
+      "frequency": 12672,
+      "relative_pct": 0.2493
+    },
+    {
+      "rank": 18,
+      "word": "నుంచి",
+      "frequency": 12569,
+      "relative_pct": 0.2472
+    },
+    {
+      "rank": 19,
+      "word": "తన",
+      "frequency": 11412,
+      "relative_pct": 0.2245
+    },
+    {
+      "rank": 20,
+      "word": "ఉన్న",
+      "frequency": 11260,
+      "relative_pct": 0.2215
+    },
+    {
+      "rank": 21,
+      "word": "గ్రామానికి",
+      "frequency": 10965,
+      "relative_pct": 0.2157
+    },
+    {
+      "rank": 22,
+      "word": "లోపే",
+      "frequency": 10930,
+      "relative_pct": 0.215
+    },
+    {
+      "rank": 23,
+      "word": "యొక్క",
+      "frequency": 10370,
+      "relative_pct": 0.204
+    },
+    {
+      "rank": 24,
+      "word": "సమీప",
+      "frequency": 10206,
+      "relative_pct": 0.2008
+    },
+    {
+      "rank": 25,
+      "word": "ఆయన",
+      "frequency": 10039,
+      "relative_pct": 0.1975
+    },
+    {
+      "rank": 26,
+      "word": "ద్వారా",
+      "frequency": 9782,
+      "relative_pct": 0.1924
+    },
+    {
+      "rank": 27,
+      "word": "అని",
+      "frequency": 8738,
+      "relative_pct": 0.1719
+    },
+    {
+      "rank": 28,
+      "word": "అనే",
+      "frequency": 8613,
+      "relative_pct": 0.1694
+    },
+    {
+      "rank": 29,
+      "word": "చెందిన",
+      "frequency": 8600,
+      "relative_pct": 0.1692
+    },
+    {
+      "rank": 30,
+      "word": "తరువాత",
+      "frequency": 7807,
+      "relative_pct": 0.1536
+    },
+    {
+      "rank": 31,
+      "word": "కి.మీ.",
+      "frequency": 7599,
+      "relative_pct": 0.1495
+    },
+    {
+      "rank": 32,
+      "word": "ఆమె",
+      "frequency": 7431,
+      "relative_pct": 0.1462
+    },
+    {
+      "rank": 33,
+      "word": "లేదు.",
+      "frequency": 7355,
+      "relative_pct": 0.1447
+    },
+    {
+      "rank": 34,
+      "word": "తెలుగు",
+      "frequency": 7215,
+      "relative_pct": 0.1419
+    },
+    {
+      "rank": 35,
+      "word": "of",
+      "frequency": 7089,
+      "relative_pct": 0.1394
+    },
+    {
+      "rank": 36,
+      "word": "లోని",
+      "frequency": 6726,
+      "relative_pct": 0.1323
+    },
+    {
+      "rank": 37,
+      "word": "లేదా",
+      "frequency": 6454,
+      "relative_pct": 0.127
+    },
+    {
+      "rank": 38,
+      "word": "the",
+      "frequency": 6448,
+      "relative_pct": 0.1268
+    },
+    {
+      "rank": 39,
+      "word": "రెండు",
+      "frequency": 6231,
+      "relative_pct": 0.1226
+    },
+    {
+      "rank": 40,
+      "word": "కన్నా",
+      "frequency": 6210,
+      "relative_pct": 0.1222
+    },
+    {
+      "rank": 41,
+      "word": "సంఖ్య",
+      "frequency": 6175,
+      "relative_pct": 0.1215
+    },
+    {
+      "rank": 42,
+      "word": "పాటు",
+      "frequency": 5722,
+      "relative_pct": 0.1126
+    },
+    {
+      "rank": 43,
+      "word": "ఇతర",
+      "frequency": 5681,
+      "relative_pct": 0.1117
+    },
+    {
+      "rank": 44,
+      "word": "వారి",
+      "frequency": 5572,
+      "relative_pct": 0.1096
+    },
+    {
+      "rank": 45,
+      "word": "వరకు",
+      "frequency": 5447,
+      "relative_pct": 0.1071
+    },
+    {
+      "rank": 46,
+      "word": "ప్రభుత్వ",
+      "frequency": 5440,
+      "relative_pct": 0.107
+    },
+    {
+      "rank": 47,
+      "word": "\"",
+      "frequency": 5388,
+      "relative_pct": 0.106
+    },
+    {
+      "rank": 48,
+      "word": "ఉంటుంది.",
+      "frequency": 5354,
+      "relative_pct": 0.1053
+    },
+    {
+      "rank": 49,
+      "word": "కొన్ని",
+      "frequency": 5253,
+      "relative_pct": 0.1033
+    },
+    {
+      "rank": 50,
+      "word": "శ్రీ",
+      "frequency": 5247,
+      "relative_pct": 0.1032
+    }
+  ],
+  "frequency_csv": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\outputs\\metrics\\raw_type_frequencies.csv"
+}

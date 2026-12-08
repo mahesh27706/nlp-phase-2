@@ -1,0 +1,230 @@
+{
+  "splits": {
+    "source_sentences": 443535,
+    "skipped_short_sentences": 12942,
+    "retained_sentences": 430593,
+    "train_sentences": 387533,
+    "val_sentences": 21529,
+    "test_sentences": 21531
+  },
+  "tokenizer_benchmark": {
+    "test_sentences": 21531,
+    "test_total_words": 216241,
+    "test_total_chars": 1709868,
+    "models": [
+      {
+        "name": "Word (Top-16k Closed)",
+        "vocab_size": 16000,
+        "test_tokens": 216241,
+        "avg_tokens_per_sentence": 10.04,
+        "fertility_tokens_per_word": 1.0,
+        "oov_tokens": 75401,
+        "oov_rate_pct": 34.869,
+        "chars_per_token": 7.91,
+        "roundtrip_exact_pct": 65.13
+      },
+      {
+        "name": "Word (Full Train Vocab)",
+        "vocab_size": 651036,
+        "test_tokens": 216241,
+        "avg_tokens_per_sentence": 10.04,
+        "fertility_tokens_per_word": 1.0,
+        "oov_tokens": 25503,
+        "oov_rate_pct": 11.794,
+        "chars_per_token": 7.91,
+        "roundtrip_exact_pct": 88.21
+      },
+      {
+        "name": "Akshara / Grapheme (\\X)",
+        "vocab_size": 6472,
+        "test_tokens": 985392,
+        "avg_tokens_per_sentence": 45.77,
+        "fertility_tokens_per_word": 4.56,
+        "oov_tokens": 496,
+        "oov_rate_pct": 0.05,
+        "chars_per_token": 1.74,
+        "roundtrip_exact_pct": 100.0
+      },
+      {
+        "name": "Custom Telugu BPE (16k)",
+        "vocab_size": 16000,
+        "test_tokens": 390762,
+        "avg_tokens_per_sentence": 18.15,
+        "fertility_tokens_per_word": 1.81,
+        "oov_tokens": 4,
+        "oov_rate_pct": 0.001,
+        "chars_per_token": 4.38,
+        "roundtrip_exact_pct": 0.7
+      },
+      {
+        "name": "SentencePiece Unigram (16k)",
+        "vocab_size": 16000,
+        "test_tokens": 402811,
+        "avg_tokens_per_sentence": 18.71,
+        "fertility_tokens_per_word": 1.86,
+        "oov_tokens": 472,
+        "oov_rate_pct": 0.1172,
+        "chars_per_token": 4.24,
+        "roundtrip_exact_pct": 92.7
+      }
+    ],
+    "morphological_examples": [
+      {
+        "word": "విద్యార్థులకు",
+        "aksharas": [
+          "వి",
+          "ద్యా",
+          "ర్థు",
+          "ల",
+          "కు"
+        ],
+        "spm_pieces": [
+          "▁విద్యార్థులకు"
+        ],
+        "bpe_pieces": [
+          "విద్యార్థులకు"
+        ],
+        "in_full_word_vocab": true,
+        "in_16k_word_vocab": true
+      },
+      {
+        "word": "అభివృద్ధికి",
+        "aksharas": [
+          "అ",
+          "భి",
+          "వృ",
+          "ద్ధి",
+          "కి"
+        ],
+        "spm_pieces": [
+          "▁అభివృద్ధికి"
+        ],
+        "bpe_pieces": [
+          "అభివృద్ధికి"
+        ],
+        "in_full_word_vocab": true,
+        "in_16k_word_vocab": true
+      },
+      {
+        "word": "తెలంగాణలో",
+        "aksharas": [
+          "తె",
+          "లం",
+          "గా",
+          "ణ",
+          "లో"
+        ],
+        "spm_pieces": [
+          "▁తెలంగాణ",
+          "లో"
+        ],
+        "bpe_pieces": [
+          "తెలంగాణలో"
+        ],
+        "in_full_word_vocab": true,
+        "in_16k_word_vocab": true
+      },
+      {
+        "word": "పరిశోధనలు",
+        "aksharas": [
+          "ప",
+          "రి",
+          "శో",
+          "ధ",
+          "న",
+          "లు"
+        ],
+        "spm_pieces": [
+          "▁పరిశోధనలు"
+        ],
+        "bpe_pieces": [
+          "పరిశోధనలు"
+        ],
+        "in_full_word_vocab": true,
+        "in_16k_word_vocab": true
+      },
+      {
+        "word": "గ్రామాలలోని",
+        "aksharas": [
+          "గ్రా",
+          "మా",
+          "ల",
+          "లో",
+          "ని"
+        ],
+        "spm_pieces": [
+          "▁గ్రామాలలో",
+          "ని"
+        ],
+        "bpe_pieces": [
+          "గ్రామాల",
+          "లోని"
+        ],
+        "in_full_word_vocab": true,
+        "in_16k_word_vocab": false
+      },
+      {
+        "word": "రాజ్యాంగంలోని",
+        "aksharas": [
+          "రా",
+          "జ్యాం",
+          "గం",
+          "లో",
+          "ని"
+        ],
+        "spm_pieces": [
+          "▁రాజ్యాంగం",
+          "లోని"
+        ],
+        "bpe_pieces": [
+          "రాజ్యాంగ",
+          "ంలోని"
+        ],
+        "in_full_word_vocab": true,
+        "in_16k_word_vocab": false
+      },
+      {
+        "word": "భారతదేశంలో",
+        "aksharas": [
+          "భా",
+          "ర",
+          "త",
+          "దే",
+          "శం",
+          "లో"
+        ],
+        "spm_pieces": [
+          "▁భారతదేశంలో"
+        ],
+        "bpe_pieces": [
+          "భారతదేశంలో"
+        ],
+        "in_full_word_vocab": true,
+        "in_16k_word_vocab": true
+      },
+      {
+        "word": "విశ్వవిద్యాలయం",
+        "aksharas": [
+          "వి",
+          "శ్వ",
+          "వి",
+          "ద్యా",
+          "ల",
+          "యం"
+        ],
+        "spm_pieces": [
+          "▁విశ్వవిద్యాలయం"
+        ],
+        "bpe_pieces": [
+          "విశ్వవిద్యాలయం"
+        ],
+        "in_full_word_vocab": true,
+        "in_16k_word_vocab": true
+      }
+    ]
+  },
+  "artifacts": {
+    "spm_model": "models/phase2/spm_te_unigram.model",
+    "bpe_json": "models/phase2/bpe_te_16k.json"
+  }
+}

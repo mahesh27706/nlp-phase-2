@@ -1,0 +1,15 @@
+2026-12-01 11:31:34 | INFO    | 11_phase2_language_models | Encoding Train/Val/Test sentences with SentencePiece 16k ...
+2026-12-01 11:31:36 | INFO    | 11_phase2_language_models | Fitting Interpolated Trigram LM on 150,000 sentences ...
+2026-12-01 11:31:50 | INFO    | 11_phase2_language_models | [Trigram] lambdas=(0.45, 0.35, 0.18, 0.02) | test_ppl=294.32 (9.94s)
+2026-12-01 11:31:50 | INFO    | 11_phase2_language_models | Packed dense blocks (seq_len=48): train=18,997, val=2,122, test=2,123
+2026-12-01 11:34:12 | INFO    | 11_phase2_language_models | [LSTM-LM] Epoch 1/4 | train_loss=7.3646 | val_loss=6.8484 | val_ppl=942.38 (139.37s)
+2026-12-01 11:36:21 | INFO    | 11_phase2_language_models | [LSTM-LM] Epoch 2/4 | train_loss=6.8057 | val_loss=6.568 | val_ppl=711.92 (129.54s)
+2026-12-01 11:38:31 | INFO    | 11_phase2_language_models | [LSTM-LM] Epoch 3/4 | train_loss=6.5918 | val_loss=6.4389 | val_ppl=625.71 (130.24s)
+2026-12-01 11:40:40 | INFO    | 11_phase2_language_models | [LSTM-LM] Epoch 4/4 | train_loss=6.5039 | val_loss=6.4162 | val_ppl=611.66 (129.1s)
+2026-12-01 11:40:40 | INFO    | 11_phase2_language_models | [LSTM-LM] Finished training in 528.2s
+2026-12-01 11:44:01 | INFO    | 11_phase2_language_models | [MiniGPT-LM] Epoch 1/4 | train_loss=10.9651 | val_loss=7.3045 | val_ppl=1487.02 (196.05s)
+2026-12-01 11:46:57 | INFO    | 11_phase2_language_models | [MiniGPT-LM] Epoch 2/4 | train_loss=7.2385 | val_loss=7.1592 | val_ppl=1285.91 (175.61s)
+2026-12-01 11:49:52 | INFO    | 11_phase2_language_models | [MiniGPT-LM] Epoch 3/4 | train_loss=7.1293 | val_loss=7.0856 | val_ppl=1194.61 (174.96s)
+2026-12-01 11:52:47 | INFO    | 11_phase2_language_models | [MiniGPT-LM] Epoch 4/4 | train_loss=7.0705 | val_loss=7.0695 | val_ppl=1175.53 (175.34s)
+2026-12-01 11:52:47 | INFO    | 11_phase2_language_models | [MiniGPT-LM] Finished training in 722.0s
+2026-12-01 11:52:52 | INFO    | 11_phase2_language_models | Saved Language Modeling benchmark to C:\Users\Manoj\OneDrive\Documents\nlp-el-phase1\nlp-el-phase1\outputs\phase2\metrics\lm_summary.json

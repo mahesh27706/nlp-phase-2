@@ -1,0 +1,3 @@
+2026-11-30 22:17:41 | INFO    | 05_clean_corpus | Cleaning complete: kept 171,948/240,850 lines (71.39%), dropped low-Indic=19,124, dups=49,773
+2026-11-30 22:17:47 | INFO    | 05_clean_corpus | [CLEAN] N=4,233,073 tokens | V=508,488 types | TTR=0.12012 | Root-TTR=247.15 | Hapax=64.64%
+2026-11-30 22:17:47 | INFO    | 05_clean_corpus | Raw vs Clean delta: Tokens 5,083,890 -> 4,233,073 | Types 770,009 -> 508,488

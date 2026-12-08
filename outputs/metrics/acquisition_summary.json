@@ -1,0 +1,22 @@
+{
+  "language": "Telugu",
+  "iso_639_1": "te",
+  "target_mb": 100.0,
+  "actual_bytes": 104858267,
+  "actual_mb": 100.001,
+  "raw_corpus_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\data\\raw\\corpus_raw.txt",
+  "sources": {
+    "wikipedia": {
+      "dataset": "wikimedia/wikipedia (20231101.te/train-00001-of-00002.parquet, 92.97 MB shard)",
+      "paragraphs": 240850,
+      "bytes": 104858267,
+      "share_pct": 100.0
+    },
+    "indic_web": {
+      "dataset": "not_used",
+      "paragraphs": 0,
+      "bytes": 0,
+      "share_pct": 0.0
+    }
+  }
+}

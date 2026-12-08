@@ -1,0 +1,18 @@
+{
+  "used_unix_shell_tools": true,
+  "raw_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\data\\raw\\corpus_raw.txt",
+  "standardized_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\data\\standardized\\corpus_utf8_lf.txt",
+  "log_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\outputs\\logs\\encoding_verification.log",
+  "before": {
+    "bytes": 104858267,
+    "lines": 240850,
+    "crlf_lines": 0,
+    "has_utf8_bom": false
+  },
+  "after": {
+    "bytes": 104858267,
+    "lines": 240850,
+    "crlf_lines": 0,
+    "has_utf8_bom": false
+  }
+}

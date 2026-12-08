@@ -1,0 +1,135 @@
+{
+  "evaluation_setup": {
+    "tokenizer": "SentencePiece Unigram (16k)",
+    "seq_len": 48,
+    "val_sentences": 5000,
+    "test_sentences": 5000,
+    "test_chars": 398606
+  },
+  "trigram_lambdas": [
+    0.45,
+    0.35,
+    0.18,
+    0.02
+  ],
+  "comparison": [
+    {
+      "model": "Interpolated Trigram (Backoff)",
+      "parameters": 1028315,
+      "train_sentences": 150000,
+      "train_time_sec": 9.94,
+      "test_nll": 5.6847,
+      "test_perplexity": 294.32,
+      "bits_per_subword": 8.201,
+      "bits_per_char": 2.038
+    },
+    {
+      "model": "2-Layer LSTM (Weight-Tied)",
+      "parameters": 3002496,
+      "train_sentences": 45000,
+      "train_time_sec": 530.29,
+      "test_nll": 6.4181,
+      "test_perplexity": 612.81,
+      "bits_per_subword": 9.259,
+      "bits_per_char": 2.367
+    },
+    {
+      "model": "Mini-GPT Causal Transformer (3L-4H)",
+      "parameters": 3341760,
+      "train_sentences": 45000,
+      "train_time_sec": 721.97,
+      "test_nll": 7.0768,
+      "test_perplexity": 1184.21,
+      "bits_per_subword": 10.21,
+      "bits_per_char": 2.61
+    }
+  ],
+  "training_curves": {
+    "lstm": [
+      {
+        "epoch": 1,
+        "train_loss": 7.3646,
+        "val_loss": 6.8484,
+        "val_ppl": 942.38,
+        "epoch_sec": 139.37
+      },
+      {
+        "epoch": 2,
+        "train_loss": 6.8057,
+        "val_loss": 6.568,
+        "val_ppl": 711.92,
+        "epoch_sec": 129.54
+      },
+      {
+        "epoch": 3,
+        "train_loss": 6.5918,
+        "val_loss": 6.4389,
+        "val_ppl": 625.71,
+        "epoch_sec": 130.24
+      },
+      {
+        "epoch": 4,
+        "train_loss": 6.5039,
+        "val_loss": 6.4162,
+        "val_ppl": 611.66,
+        "epoch_sec": 129.1
+      }
+    ],
+    "minigpt": [
+      {
+        "epoch": 1,
+        "train_loss": 10.9651,
+        "val_loss": 7.3045,
+        "val_ppl": 1487.02,
+        "epoch_sec": 196.05
+      },
+      {
+        "epoch": 2,
+        "train_loss": 7.2385,
+        "val_loss": 7.1592,
+        "val_ppl": 1285.91,
+        "epoch_sec": 175.61
+      },
+      {
+        "epoch": 3,
+        "train_loss": 7.1293,
+        "val_loss": 7.0856,
+        "val_ppl": 1194.61,
+        "epoch_sec": 174.96
+      },
+      {
+        "epoch": 4,
+        "train_loss": 7.0705,
+        "val_loss": 7.0695,
+        "val_ppl": 1175.53,
+        "epoch_sec": 175.34
+      }
+    ]
+  },
+  "generations": [
+    {
+      "prompt": "తెలంగాణ రాష్ట్రంలో",
+      "trigram": "తెలంగాణ రాష్ట్రంలో 2015 గోదావరి పుష్కరాల సందర్భంగా 1999లో గణాంకాల ఆధారంగా పంజాబు రాష్ట్రం లోని జిల్లాల్లో సివాన్, అవుట్-పేక్షలేని సామాజిక,",
+      "lstm": "తెలంగాణ రాష్ట్రంలో ఒక చిన్నాను (Dia) అనే భార్యానికి ఒక ఆమె కూడా ఉంది.",
+      "minigpt": "తెలంగాణ రాష్ట్రంలోా , ఈ గ్రామం)"
+    },
+    {
+      "prompt": "భారతదేశ చరిత్రలో",
+      "trigram": "భారతదేశ చరిత్రలో విశేష స్థానమున్నది.",
+      "lstm": "భారతదేశ చరిత్రలో, ఆల, కాకనరి, మాత్, బొరద్, యునైటెడ్ స్టేట్స్, ప",
+      "minigpt": "భారతదేశ చరిత్రలోలోలువకువ ముము."
+    },
+    {
+      "prompt": "ఈ గ్రామం",
+      "trigram": "ఈ గ్రామం నుండి 10 కి.",
+      "lstm": "ఈ గ్రామం, జాతీయ రహదారి, ప్రాథమికోన్నత పాఠశాల, మాధ్యమిక పాఠశాల లు కి.మీ.లో ఉంది.",
+      "minigpt": "ఈ గ్రామం: సమీప లో లో ఒక ఇదిం."
+    },
+    {
+      "prompt": "తెలుగు భాష",
+      "trigram": "తెలుగు భాష, సంస్కృతి, నలుపు డ్రో, టాకీస్ న్యుస్ట్రా సెనోరా స్మార్ట్ డా. రావు",
+      "lstm": "తెలుగు భాష, తరువాత ఈ గ్రామంలో ఒక రైల్వే స్టేషను మధ్య ఒక ఒక దక్షిణ సరిహద్దులో, పశ్చిమ గ్రామ జనాభాకు ఉన్నాయి.",
+      "minigpt": "తెలుగు భాష నుండి తన జిల్లా,లోకి."
+    }
+  ]
+}

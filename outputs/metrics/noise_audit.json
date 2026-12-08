@@ -1,0 +1,392 @@
+{
+  "input_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\data\\standardized\\corpus_utf8_lf.txt",
+  "total_lines": 240850,
+  "total_naive_tokens": 5083890,
+  "attached_punctuation": {
+    "count": 994926,
+    "pct_of_tokens": 19.5702,
+    "top_20_examples": [
+      {
+        "token": "ఉంది.",
+        "count": 109
+      },
+      {
+        "token": "ఉన్నాయి.",
+        "count": 87
+      },
+      {
+        "token": "కి.మీ.",
+        "count": 39
+      },
+      {
+        "token": "lamprey)",
+        "count": 38
+      },
+      {
+        "token": "ఉంటుంది.",
+        "count": 25
+      },
+      {
+        "token": "కి.మీ.కి",
+        "count": 22
+      },
+      {
+        "token": "కేంద్రం,",
+        "count": 20
+      },
+      {
+        "token": "జరిగింది.",
+        "count": 17
+      },
+      {
+        "token": "వచ్చింది.",
+        "count": 17
+      },
+      {
+        "token": "అంటారు.",
+        "count": 17
+      },
+      {
+        "token": "లేదు.",
+        "count": 17
+      },
+      {
+        "token": "భూమి:",
+        "count": 17
+      },
+      {
+        "token": "వుండును.",
+        "count": 16
+      },
+      {
+        "token": "ఉంటాయి.",
+        "count": 13
+      },
+      {
+        "token": "n.",
+        "count": 13
+      },
+      {
+        "token": "ఆమ్లం.",
+        "count": 11
+      },
+      {
+        "token": "(భారతీయ",
+        "count": 11
+      },
+      {
+        "token": "జరుగుతుంది.",
+        "count": 10
+      },
+      {
+        "token": "జిల్లా,",
+        "count": 10
+      },
+      {
+        "token": "పామర్రులోను,",
+        "count": 10
+      }
+    ]
+  },
+  "foreign_and_latin_scripts": {
+    "latin_tokens_count": 196149,
+    "latin_pct_of_tokens": 3.8582,
+    "other_foreign_script_tokens": 3437,
+    "top_20_latin_examples": [
+      {
+        "token": "<li>",
+        "count": 211
+      },
+      {
+        "token": "of",
+        "count": 59
+      },
+      {
+        "token": "S.",
+        "count": 53
+      },
+      {
+        "token": "n.",
+        "count": 51
+      },
+      {
+        "token": "or",
+        "count": 50
+      },
+      {
+        "token": "the",
+        "count": 48
+      },
+      {
+        "token": "lamprey)",
+        "count": 38
+      },
+      {
+        "token": "a",
+        "count": 35
+      },
+      {
+        "token": "to",
+        "count": 34
+      },
+      {
+        "token": "The",
+        "count": 32
+      },
+      {
+        "token": "A",
+        "count": 26
+      },
+      {
+        "token": "and",
+        "count": 22
+      },
+      {
+        "token": "Lampetra",
+        "count": 20
+      },
+      {
+        "token": "brook",
+        "count": 19
+      },
+      {
+        "token": "To",
+        "count": 18
+      },
+      {
+        "token": "as",
+        "count": 16
+      },
+      {
+        "token": "in",
+        "count": 16
+      },
+      {
+        "token": "°C",
+        "count": 16
+      },
+      {
+        "token": "Best",
+        "count": 16
+      },
+      {
+        "token": "Editing",
+        "count": 16
+      }
+    ],
+    "top_20_other_script_examples": [
+      {
+        "token": "जिला)",
+        "count": 48
+      },
+      {
+        "token": "α",
+        "count": 33
+      },
+      {
+        "token": "ज़िला)",
+        "count": 33
+      },
+      {
+        "token": "લોકસભા",
+        "count": 20
+      },
+      {
+        "token": "ضلع)",
+        "count": 20
+      },
+      {
+        "token": "મતવિસ્તાર)",
+        "count": 19
+      },
+      {
+        "token": "জেলা)",
+        "count": 19
+      },
+      {
+        "token": "জিলা)",
+        "count": 15
+      },
+      {
+        "token": "θ",
+        "count": 13
+      },
+      {
+        "token": "जिल्हा)",
+        "count": 12
+      },
+      {
+        "token": "μ",
+        "count": 11
+      },
+      {
+        "token": "ω",
+        "count": 11
+      },
+      {
+        "token": "කුරුඳු)",
+        "count": 8
+      },
+      {
+        "token": "જિલ્લો)",
+        "count": 8
+      },
+      {
+        "token": "ਜ਼ਿਲਾ)",
+        "count": 8
+      },
+      {
+        "token": "γ",
+        "count": 7
+      },
+      {
+        "token": "λ",
+        "count": 7
+      },
+      {
+        "token": "Σ",
+        "count": 7
+      },
+      {
+        "token": "ضلع",
+        "count": 6
+      },
+      {
+        "token": "β−",
+        "count": 6
+      }
+    ]
+  },
+  "numeric_tokens": {
+    "ascii_digit_tokens": 240081,
+    "ascii_pct_of_tokens": 4.7224,
+    "native_script_digit_tokens": 243,
+    "native_pct_of_tokens": 0.0048,
+    "top_10_ascii_examples": [
+      {
+        "token": "10",
+        "count": 59
+      },
+      {
+        "token": "5",
+        "count": 55
+      },
+      {
+        "token": "7",
+        "count": 30
+      },
+      {
+        "token": "2",
+        "count": 27
+      },
+      {
+        "token": "26",
+        "count": 27
+      },
+      {
+        "token": "2011",
+        "count": 23
+      },
+      {
+        "token": "1989:",
+        "count": 21
+      },
+      {
+        "token": "1998:",
+        "count": 21
+      },
+      {
+        "token": "1991:",
+        "count": 20
+      },
+      {
+        "token": "3",
+        "count": 20
+      }
+    ],
+    "top_10_native_examples": [
+      {
+        "token": "౦",
+        "count": 9
+      },
+      {
+        "token": "౧౦౦",
+        "count": 8
+      },
+      {
+        "token": "ను౦డి",
+        "count": 5
+      },
+      {
+        "token": "౩",
+        "count": 5
+      },
+      {
+        "token": "పురా౦జనేయ",
+        "count": 3
+      },
+      {
+        "token": "అనుబ౦ధ",
+        "count": 3
+      },
+      {
+        "token": "ఉ౦టు౦ది.",
+        "count": 2
+      },
+      {
+        "token": "౧౯౫౧",
+        "count": 2
+      },
+      {
+        "token": "ఎ౦పిక",
+        "count": 2
+      },
+      {
+        "token": "చేసుకోవాలి.ఎ౦పిక",
+        "count": 2
+      }
+    ]
+  },
+  "markup_and_web_artifacts": {
+    "html_entities": 0,
+    "html_tags": 709,
+    "urls": 0,
+    "emails": 10,
+    "citation_or_wiki_brackets": 0,
+    "markdown_markers": 57,
+    "sample_artifacts": [
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>",
+      "<li>"
+    ]
+  },
+  "unicode_and_whitespace_issues": {
+    "non_nfc_lines": 2,
+    "stray_invisible_chars": 2137,
+    "valid_internal_zwj_zwnj": 48260,
+    "stray_boundary_zwj_zwnj": 18557,
+    "control_chars": 8,
+    "duplicate_whitespace_lines": 0
+  },
+  "duplicate_paragraphs": {
+    "count": 51204,
+    "pct_of_lines": 21.2597
+  }
+}

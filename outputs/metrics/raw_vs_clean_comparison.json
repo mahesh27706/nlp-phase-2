@@ -1,0 +1,100 @@
+{
+  "lines": {
+    "raw": 240850,
+    "clean": 171948,
+    "delta": -68902,
+    "delta_pct": -28.61
+  },
+  "total_tokens_N": {
+    "raw": 5083890,
+    "clean": 4233073,
+    "delta": -850817,
+    "delta_pct": -16.74
+  },
+  "vocab_size_V": {
+    "raw": 770009,
+    "clean": 508488,
+    "delta": -261521,
+    "delta_pct": -33.96
+  },
+  "ttr": {
+    "raw": 0.151461,
+    "clean": 0.120123,
+    "delta": -0.031338
+  },
+  "root_ttr": {
+    "raw": 341.5055,
+    "clean": 247.1456,
+    "delta": -94.3599
+  },
+  "hapax_pct_vocab": {
+    "raw": 68.7804,
+    "clean": 64.6373,
+    "delta_pp": -4.1431
+  },
+  "coverage_comparison": {
+    "10": {
+      "raw_types": 32,
+      "raw_vocab_pct": 0.0042,
+      "clean_types": 31,
+      "clean_vocab_pct": 0.0061,
+      "types_delta_pct": -3.12
+    },
+    "25": {
+      "raw_types": 303,
+      "raw_vocab_pct": 0.0394,
+      "clean_types": 277,
+      "clean_vocab_pct": 0.0545,
+      "types_delta_pct": -8.58
+    },
+    "50": {
+      "raw_types": 3278,
+      "raw_vocab_pct": 0.4257,
+      "clean_types": 2557,
+      "clean_vocab_pct": 0.5029,
+      "types_delta_pct": -22.0
+    },
+    "75": {
+      "raw_types": 37987,
+      "raw_vocab_pct": 4.9333,
+      "clean_types": 21793,
+      "clean_vocab_pct": 4.2858,
+      "types_delta_pct": -42.63
+    },
+    "90": {
+      "raw_types": 261620,
+      "raw_vocab_pct": 33.9762,
+      "clean_types": 132498,
+      "clean_vocab_pct": 26.0573,
+      "types_delta_pct": -49.35
+    },
+    "95": {
+      "raw_types": 515815,
+      "raw_vocab_pct": 66.9882,
+      "clean_types": 296835,
+      "clean_vocab_pct": 58.376,
+      "types_delta_pct": -42.45
+    },
+    "99": {
+      "raw_types": 719171,
+      "raw_vocab_pct": 93.3977,
+      "clean_types": 466158,
+      "clean_vocab_pct": 91.6753,
+      "types_delta_pct": -35.18
+    }
+  },
+  "cleaning_funnel": {
+    "input_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\data\\standardized\\corpus_utf8_lf.txt",
+    "output_path": "C:\\Users\\hp\\.gemini\\antigravity\\scratch\\nlp-el-phase1\\data\\cleaned\\corpus_clean_paragraphs.txt",
+    "initial_lines": 240850,
+    "initial_bytes": 104858267,
+    "dropped_empty_after_noise_strip": 5,
+    "dropped_low_indic_script_ratio": 19124,
+    "dropped_exact_duplicates": 49773,
+    "kept_lines": 171948,
+    "kept_bytes": 92701377,
+    "nfc_normalized_lines": 2,
+    "retention_lines_pct": 71.39,
+    "retention_bytes_pct": 88.41
+  }
+}

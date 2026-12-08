@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP Phase 2 — Telugu Models Explorer &amp; Linguistic Workbench</title>
+  <style>
+    @font-face {
+      font-family: "Noto Sans Telugu";
+      src: url("outputs/fonts/NotoSansTelugu-Regular.ttf") format("truetype");
+      font-display: swap;
+      unicode-range: U+0C00-0C7F;
+    }
+    :root {
+      --primary: #0f4c42;
+      --accent: #0d9488;
+      --accent-soft: #e6f6f4;
+      --bg: #f1f5f4;
+      --card: #ffffff;
+      --surface: #f7faf9;
+      --border: #d8e4e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Telugu", "Segoe UI", Roboto, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0f4c42, #0d9488);
+      color: #fff;
+      padding: 22px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topbar h1 { margin: 0; font-size: 22px; }
+    .topbar p { margin: 4px 0 0; opacity: 0.9; font-size: 13.5px; }
+    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pills a {
+      color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,0.16);
+    }
+    .nav-pills a:hover { background: rgba(255,255,255,0.28); }
+    .main { max-width: 1220px; margin: 24px auto; padding: 0 20px 48px; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .kpi-sub { font-size: 12.5px; color: var(--muted); }
+    .section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px 26px; margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+    .section h2 { margin-top: 0; color: var(--primary); font-size: 19px; border-bottom: 2px solid var(--accent-soft); padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: var(--surface); font-weight: 700; }
+    .plot-img { width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-top: 12px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+    select, input {
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+      font-family: inherit; background: #fff;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    .gen-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-right: 6px; }
+    .b-per { background: #dbeafe; color: #1e40af; }
+    .b-loc { background: #ccfbf1; color: #115e59; }
+    .b-org { background: #fef3c7; color: #92400e; }
+    .chip { display: inline-block; padding: 3px 8px; border-radius: 6px; margin: 2px; font-size: 13px; border: 1px solid transparent; }
+    .chip-PER { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .chip-LOC { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+    .chip-ORG { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .chip-O { background: #f1f5f9; color: #334155; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>NLP Phase 2 — Telugu Modeling &amp; Evaluation Explorer</h1>
+      <p>Subword Tokenization • Word2Vec vs. FastText • Trigram vs. LSTM vs. Mini-GPT • BiLSTM-CRF NER</p>
+    </div>
+    <nav class="nav-pills">
+      <a href="#tokenizers">Tokenizers</a>
+      <a href="#embeddings">Embeddings</a>
+      <a href="#lm">Language Models</a>
+      <a href="#ner">NER &amp; Harvest</a>
+      <a href="report/Phase2_Final_Report.html" target="_blank">Full Report</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="kpi-grid" id="kpis"></div>
+
+    <section class="section" id="tokenizers">
+      <h2>1. Subword Tokenization &amp; Morphological Efficiency</h2>
+      <div id="tok-table"></div>
+      <img id="plot-tok" class="plot-img" alt="Tokenizer Efficiency" />
+    </section>
+
+    <section class="section" id="embeddings">
+      <h2>2. Word2Vec vs. FastText Explorer (Neighbors &amp; OOV Recovery)</h2>
+      <div class="controls">
+        <label for="anchor-select"><b>Inspect Telugu Anchor Word:</b></label>
+        <select id="anchor-select"></select>
+      </div>
+      <div class="two-col" id="neighbor-panels"></div>
+      <h3>Unseen Held-Out Test OOV Words Rescued by FastText</h3>
+      <div id="oov-table"></div>
+      <img id="plot-morph" class="plot-img" alt="OOV & Morphology" />
+      <img id="plot-tsne" class="plot-img" alt="t-SNE Clusters" />
+    </section>
+
+    <section class="section" id="lm">
+      <h2>3. Language Modeling Perplexity Ladder &amp; Text Generation</h2>
+      <div id="lm-table"></div>
+      <h3>Side-by-Side Telugu Continuations</h3>
+      <div id="lm-gens"></div>
+      <img id="plot-lm" class="plot-img" alt="LM Perplexity" />
+    </section>
+
+    <section class="section" id="ner">
+      <h2>4. BiLSTM-CRF NER Ablation &amp; Phase-1 Corpus Entity Harvest</h2>
+      <div id="ner-table"></div>
+      <img id="plot-ner" class="plot-img" alt="NER Ablation" />
+      <img id="plot-harvest" class="plot-img" alt="Corpus Entity Harvest" />
+      <h3>Sample Sentences Tagged from Our Phase-1 Corpus</h3>
+      <div id="ner-showcase"></div>
+    </section>
+  </main>
+
+  <script src="outputs/phase2/metrics/phase2_dashboard_data.js"></script>
+  <script>
+    const D = window.PHASE2_DATA;
+    if (!D) {
+      document.body.innerHTML = "<h2 style='padding:40px'>Missing outputs/phase2/metrics/phase2_dashboard_data.js — run python run_phase2.py first.</h2>";
+    } else {
+      const tokModels = D.tokenizer.tokenizer_benchmark.models;
+      const spmTok = tokModels[tokModels.length - 1];
+      const oov = D.embeddings.test_oov_coverage;
+      const bestLM = [...D.language_models.comparison].sort((a,b) => a.test_perplexity - b.test_perplexity)[0];
+      const triLM = D.language_models.comparison[0];
+      const bestNER = [...D.ner.ablation_results].sort((a,b) => b.test_metrics.micro_f1 - a.test_metrics.micro_f1)[0];
+      const randNER = D.ner.ablation_results[0];
+
+      document.getElementById("kpis").innerHTML = [
+        ["SentencePiece OOV", `${spmTok.oov_rate_pct.toFixed(3)}%`, `Down from 34.87% (16k Word)`],
+        ["FastText Test OOV", `${oov.fasttext_oov_token_pct.toFixed(2)}%`, `vs ${oov.word2vec_oov_token_pct}% Word2Vec OOV`],
+        ["Best Test Perplexity", `${bestLM.test_perplexity.toFixed(1)}`, `${bestLM.model} (${bestLM.bits_per_char} BPC)`],
+        ["Best BiLSTM-CRF NER F1", `${bestNER.test_metrics.micro_f1.toFixed(2)}%`, `${(bestNER.test_metrics.micro_f1 - randNER.test_metrics.micro_f1).toFixed(2)} pp gain over Random Init`],
+      ].map(([l, v, s]) => `<div class="kpi"><div class="kpi-label">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+
+      document.getElementById("tok-table").innerHTML = `<table><thead><tr><th>Tokenizer</th><th>Vocab</th><th>Test Tokens</th><th>Avg / Sent</th><th>Fertility</th><th>Test OOV</th></tr></thead><tbody>` +
+        tokModels.map(m => `<tr><td>${m.name}</td><td>${m.vocab_size.toLocaleString()}</td><td>${m.test_tokens.toLocaleString()}</td><td>${m.avg_tokens_per_sentence}</td><td>${m.fertility_tokens_per_word}</td><td><b>${m.oov_rate_pct}%</b></td></tr>`).join("") + `</tbody></table>`;
+
+      const anchors = Object.keys(D.embeddings.nearest_neighbors);
+      const sel = document.getElementById("anchor-select");
+      anchors.forEach(a => { const opt = document.createElement("option"); opt.value = a; opt.textContent = a; sel.appendChild(opt); });
+      function renderNeighbors(w) {
+        const info = D.embeddings.nearest_neighbors[w];
+        const mk = (title, list) => `<div class="gen-card"><b>${title}</b><ol>` + list.map(([nw, sc]) => `<li>${nw} <span style="color:#64748b">(${sc.toFixed(3)})</span></li>`).join("") + `</ol></div>`;
+        document.getElementById("neighbor-panels").innerHTML = mk("Word2Vec Skip-gram Top-8", info.skipgram) + mk("FastText Subword Top-8", info.fasttext);
+      }
+      sel.addEventListener("change", () => renderNeighbors(sel.value));
+      renderNeighbors(anchors[0]);
+
+      document.getElementById("oov-table").innerHTML = `<table><thead><tr><th>OOV Test Word</th><th>Word2Vec</th><th>FastText Subword Neighbors</th></tr></thead><tbody>` +
+        D.embeddings.oov_recovery_examples.slice(0, 6).map(e => `<tr><td><b>${e.oov_word}</b></td><td>${e.w2v_status}</td><td>${e.fasttext_top5_neighbors.join(", ")}</td></tr>`).join("") + `</tbody></table>`;
+
+      document.getElementById("lm-table").innerHTML = `<table><thead><tr><th>Model</th><th>Params / Entries</th><th>Train Time</th><th>Test NLL</th><th>Test PPL</th><th>Bits / Char</th></tr></thead><tbody>` +
+        D.language_models.comparison.map(c => `<tr><td><b>${c.model}</b></td><td>${c.parameters.toLocaleString()}</td><td>${c.train_time_sec}s</td><td>${c.test_nll}</td><td><b>${c.test_perplexity}</b></td><td>${c.bits_per_char}</td></tr>`).join("") + `</tbody></table>`;
+
+      document.getElementById("lm-gens").innerHTML = D.language_models.generations.map(g =>
+        `<div class="gen-card"><div><b>Prompt:</b> ${g.prompt}</div><div><b>Trigram:</b> ${g.trigram}</div><div><b>LSTM:</b> ${g.lstm}</div><div><b>Mini-GPT:</b> ${g.minigpt}</div></div>`
+      ).join("");
+
+      document.getElementById("ner-table").innerHTML = `<table><thead><tr><th>Initialization</th><th>Vocab Coverage</th><th>Micro-F1</th><th>Macro-F1</th><th>PER F1</th><th>LOC F1</th><th>ORG F1</th></tr></thead><tbody>` +
+        D.ner.ablation_results.map(r => `<tr><td><b>${r.model}</b></td><td>${r.embedding_coverage.coverage_pct}%</td><td><b>${r.test_metrics.micro_f1}%</b></td><td>${r.test_metrics.macro_f1}%</td><td>${r.test_metrics.per_class.PER.f1}%</td><td>${r.test_metrics.per_class.LOC.f1}%</td><td>${r.test_metrics.per_class.ORG.f1}%</td></tr>`).join("") + `</tbody></table>`;
+
+      document.getElementById("ner-showcase").innerHTML = D.ner.phase1_corpus_extraction.showcase_sentences.slice(0, 6).map(s => {
+        const chips = s.tokens.map((t, i) => {
+          const tg = s.tags[i];
+          const cls = tg === "O" ? "O" : tg.slice(2);
+          return `<span class="chip chip-${cls}">${t}${tg !== "O" ? ` <b>[${tg}]</b>` : ""}</span>`;
+        }).join(" ");
+        return `<div class="gen-card">${chips}</div>`;
+      }).join("");
+
+      document.getElementById("plot-tok").src = D.plots.tok;
+      document.getElementById("plot-morph").src = D.plots.morph;
+      document.getElementById("plot-tsne").src = D.plots.tsne;
+      document.getElementById("plot-lm").src = D.plots.lm;
+      document.getElementById("plot-ner").src = D.plots.ner;
+      document.getElementById("plot-harvest").src = D.plots.harvest;
+    }
+  </script>
+</body>
+</html>

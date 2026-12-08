@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP Phase 1 — Telugu Corpus Explorer &amp; Linguistic Workbench</title>
+  <style>
+    @font-face {
+      font-family: "Noto Sans Telugu";
+      src: url("outputs/fonts/NotoSansTelugu-Regular.ttf") format("truetype");
+      font-display: swap;
+      unicode-range: U+0C00-0C7F;
+    }
+    :root {
+      --primary: #0f4c42;
+      --accent: #0d9488;
+      --accent-soft: #e6f6f4;
+      --bg: #f1f5f4;
+      --sidebar-bg: #ffffff;
+      --card: #ffffff;
+      --surface: #f7faf9;
+      --border: #d8e4e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #9a3412;
+      --raw-bar: #e07a5f;
+      --clean-bar: #0d9488;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --primary: #2dd4bf;
+      --accent: #14b8a6;
+      --accent-soft: #132a27;
+      --bg: #0b1314;
+      --sidebar-bg: #111c1e;
+      --card: #132022;
+      --surface: #182729;
+      --border: #23383b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --warn-bg: #2a1810;
+      --warn-border: #9a3412;
+      --warn-text: #fdba74;
+      --raw-bar: #f4a261;
+      --clean-bar: #2dd4bf;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Telugu", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+    }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 22px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .brand {
+      padding: 4px 8px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 12px;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .nav-btn:hover { background: var(--surface); color: var(--text); }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .main {
+      padding: 24px 30px 48px;
+      min-width: 0;
+      max-width: 1240px;
+      width: 100%;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(0.92); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 11px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { display: block; font-size: 1.55rem; font-weight: 800; color: var(--primary); margin: 4px 0 2px; }
+    .kpi-desc { font-size: 0.8rem; color: var(--muted); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { margin: 0; font-size: 1.2rem; color: var(--primary); }
+    .card-head p { margin: 3px 0 0; font-size: 0.89rem; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    @media (max-width: 980px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .nav-list { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .step-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .step-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .step-num { display: block; font-size: 0.71rem; font-weight: 700; opacity: 0.85; }
+    .step-name { display: block; font-size: 0.86rem; font-weight: 700; }
+    .step-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      padding: 16px 18px;
+    }
+    .step-detail h3 { margin: 0 0 6px; font-size: 1.04rem; color: var(--primary); }
+
+    /* Interactive Bar Charts */
+    .bar-row { margin-bottom: 12px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 4px; font-weight: 600; }
+    .bar-track { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; height: 12px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    .cov-row { margin-bottom: 14px; }
+    .cov-pair { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; }
+    .cov-bars { display: flex; flex-direction: column; gap: 4px; }
+    .cov-mini { display: flex; align-items: center; gap: 8px; font-size: 0.79rem; }
+    .cov-mini .bar-track { flex: 1; height: 9px; }
+
+    /* Tables & Controls */
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    input[type="search"], select, textarea {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .table-scroll { max-height: 440px; overflow-y: auto; border: 1px solid var(--border); border-radius: 9px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 8px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface); color: var(--primary); font-weight: 700; position: sticky; top: 0; }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .pill-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+
+    /* Plots */
+    .plot-stage {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .plot-stage img { max-width: 100%; max-height: 580px; height: auto; }
+    .plot-caption {
+      margin-top: 12px;
+      text-align: left;
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 12px 15px;
+      font-size: 0.91rem;
+    }
+
+    /* Segmenter Lab */
+    textarea { width: 100%; min-height: 110px; resize: vertical; line-height: 1.6; }
+    .sent-out {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 16px;
+    }
+    .sent-out ol { margin: 6px 0 0; padding-left: 20px; }
+    .sent-out li { margin: 6px 0; }
+    .word-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .word-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+    .word-chip strong { display: block; font-size: 0.98rem; color: var(--primary); }
+    .word-chip span { font-size: 0.75rem; color: var(--muted); }
+    code { background: var(--surface); padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 0.85em; }
+    a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="brand-tag" id="brandLangTag">Telugu &bull; te</span>
+          <h1 id="brandTitle">NLP Phase-1 Workbench</h1>
+          <p id="brandSubtitle">Corpus Engineering &amp; Analysis</p>
+        </div>
+        <nav class="nav-list" id="navList">
+          <button class="nav-btn active" onclick="switchView('overview', this)">Overview &amp; Pipeline</button>
+          <button class="nav-btn" onclick="switchView('cleaning', this)">Noise &amp; Cleaning Audit</button>
+          <button class="nav-btn" onclick="switchView('vocab', this)">Vocabulary &amp; Coverage</button>
+          <button class="nav-btn" onclick="switchView('plots', this)">300-DPI Visualizations</button>
+          <button class="nav-btn" onclick="switchView('lab', this)">Segmenter &amp; Akshara Lab</button>
+          <button class="nav-btn" onclick="switchView('files', this)">Reports &amp; Downloads</button>
+        </nav>
+      </div>
+      <div class="sidebar-actions">
+        <a class="btn btn-primary" href="report/Phase1_Final_Report.pdf" download="Phase1_Final_Report.pdf">&#11015; Download PDF Report</a>
+        <a class="btn btn-outline" href="report/Phase1_Final_Report.html">Open Full HTML Report</a>
+        <button class="btn btn-outline" onclick="toggleTheme()" id="themeBtn">Switch to Dark Mode</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="badges" id="topBadges"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-outline" href="report/Phase1_Final_Report.md">Markdown Report</a>
+          <a class="btn btn-outline" href="data/final/corpus_sentences_clean.txt">Phase-2 Corpus (.txt)</a>
+        </div>
+      </div>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <section class="view-panel active" id="view-overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>8-Stage Reproducible Pipeline Walkthrough</h2>
+              <p>Click any step to inspect what the script does, why it is needed for Telugu NLP, and its live output.</p>
+            </div>
+          </div>
+          <div class="stepper" id="stepperButtons"></div>
+          <div class="step-detail" id="stepDetail"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Corpus Source Balance</h2>
+                <p>Streaming acquisition across encyclopedic and web/news domains.</p>
+              </div>
+            </div>
+            <div id="sourceBars"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Linguistic Takeaways at a Glance</h2>
+                <p>Key observations derived directly from the acquired corpus metrics.</p>
+              </div>
+            </div>
+            <ul id="quickTakeaways" style="margin:0; padding-left:18px; font-size:0.92rem;"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: NOISE & CLEANING -->
+      <section class="view-panel" id="view-cleaning">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Raw Corpus Noise Audit</h2>
+                <p>Anomalies detected automatically before cleaning.</p>
+              </div>
+            </div>
+            <div id="noiseBars"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Paragraph Filtering Funnel</h2>
+                <p>Retention and drop reasons across cleaning stages.</p>
+              </div>
+            </div>
+            <div id="funnelBars"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Real Corrupted Examples Caught in Raw Corpus</h2>
+              <p>Concrete samples illustrating why naive whitespace splitting inflates vocabulary.</p>
+            </div>
+          </div>
+          <div id="noiseExamples" class="grid-3"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: VOCABULARY & COVERAGE -->
+      <section class="view-panel" id="view-vocab">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Vocabulary Coverage Comparison (Raw vs. Clean)</h2>
+                <p>Unique word types needed to cover 10%–99% of corpus tokens.</p>
+              </div>
+            </div>
+            <div id="coverageBars"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Longest Legitimate Telugu Words</h2>
+                <p>Comparison of Unicode code-point length vs. visual aksharas.</p>
+              </div>
+            </div>
+            <div class="table-scroll" style="max-height:360px;">
+              <table>
+                <thead><tr><th>#</th><th>Telugu Word</th><th>Code Points</th><th>Aksharas</th></tr></thead>
+                <tbody id="longestWordsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Top 50 Words Explorer (Raw vs. Clean)</h2>
+              <p>Filter by Telugu word, grammatical role, or English gloss.</p>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="tabs">
+              <button class="tab-btn active" id="btnShowClean" onclick="switchWordMode('clean')">Clean Telugu (Top 50)</button>
+              <button class="tab-btn" id="btnShowRaw" onclick="switchWordMode('raw')">Raw Whitespace (Top 50)</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="roleFilter" onchange="renderWordTable()"><option value="">All Grammatical Roles</option></select>
+              <input type="search" id="wordSearchInput" placeholder="Search word or gloss..." oninput="renderWordTable()" />
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead id="wordTableHead"></thead>
+              <tbody id="wordTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PLOTS -->
+      <section class="view-panel" id="view-plots">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Publication-Grade 300-DPI Visualizations</h2>
+              <p>Rendered with Noto Sans Telugu + DejaVu Sans (zero missing-glyph boxes).</p>
+            </div>
+          </div>
+          <div class="tabs" id="plotTabs"></div>
+          <div class="plot-stage">
+            <img id="activePlotImg" src="outputs/plots/01_zipf_rank_frequency.png" alt="Chart Preview" />
+            <div class="plot-caption" id="activePlotCaption"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: LIVE SEGMENTER & AKSHARA LAB -->
+      <section class="view-panel" id="view-lab">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Interactive Telugu Segmenter &amp; Akshara Analyzer</h2>
+                <p>Test how the rule-based segmenter and grapheme-cluster counter handle tricky Telugu edge cases live.</p>
+              </div>
+            </div>
+            <div class="tabs" style="margin-bottom:10px;">
+              <button class="tab-btn" onclick="loadLabPreset(0)">Honorifics &amp; Initials</button>
+              <button class="tab-btn" onclick="loadLabPreset(1)">Decimals &amp; Quotes</button>
+              <button class="tab-btn" onclick="loadLabPreset(2)">Ellipses &amp; ?!</button>
+            </div>
+            <textarea id="labInput" oninput="runLiveLab()"></textarea>
+            <div class="sent-out" style="margin-top:12px;">
+              <strong>Segmented Sentences (<span id="labSentCount">0</span>):</strong>
+              <ol id="labSentList"></ol>
+            </div>
+            <div style="margin-top:14px;">
+              <strong>Word-Level Code Points vs. Aksharas (Graphemes):</strong>
+              <div class="word-chips" id="labWordChips"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Real Corpus Segmentation Samples</h2>
+                <p>Extracted directly from the cleaned corpus output.</p>
+              </div>
+              <button class="tab-btn" onclick="cycleSegSample()">Next Corpus Sample &rarr;</button>
+            </div>
+            <div id="corpusSegContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: ARTIFACTS & DOWNLOADS -->
+      <section class="view-panel" id="view-files">
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="margin-top:0; color:var(--primary);">Reports &amp; Notebooks</h3>
+            <ul style="padding-left:18px;">
+              <li><a href="report/Phase1_Final_Report.pdf" download="Phase1_Final_Report.pdf">Phase1_Final_Report.pdf (Printable Submission)</a></li>
+              <li><a href="report/Phase1_Final_Report.html">Phase1_Final_Report.html (Interactive Report)</a></li>
+              <li><a href="report/Phase1_Final_Report.md">Phase1_Final_Report.md (Markdown)</a></li>
+              <li><a href="notebooks/exploration_demo.ipynb">exploration_demo.ipynb (Jupyter Demo)</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0; color:var(--primary);">Corpora &amp; Logs</h3>
+            <ul style="padding-left:18px;">
+              <li><a href="data/final/corpus_sentences_clean.txt">Final Phase-2 Corpus (1 sentence/line)</a></li>
+              <li><a href="data/cleaned/corpus_clean_paragraphs.txt">Cleaned Paragraphs</a></li>
+              <li><a href="data/standardized/corpus_utf8_lf.txt">Standardized UTF-8 LF Corpus</a></li>
+              <li><a href="outputs/logs/encoding_verification.log">Encoding Verification Log (file/iconv/dos2unix)</a></li>
+              <li><a href="outputs/logs/pytest.log">Unit Test Log (20/20 passed)</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0; color:var(--primary);">Metrics &amp; Configuration</h3>
+            <ul style="padding-left:18px;">
+              <li><a href="config.yaml">config.yaml (Central Configuration)</a></li>
+              <li><a href="outputs/metrics/raw_vs_clean_comparison.json">raw_vs_clean_comparison.json</a></li>
+              <li><a href="outputs/metrics/noise_audit.json">noise_audit.json</a></li>
+              <li><a href="outputs/metrics/length_stats.json">length_stats.json</a></li>
+              <li><a href="outputs/metrics/clean_type_frequencies.csv">clean_type_frequencies.csv</a></li>
+              <li><a href="outputs/metrics/raw_type_frequencies.csv">raw_type_frequencies.csv</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="outputs/metrics/dashboard_data.js"></script>
+  <script>
+    let DATA = window.__PHASE1_DATA__ || null;
+    let activeWordMode = "clean";
+    let segIdx = 0;
+
+    const PLOTS = [
+      {
+        file: "outputs/plots/01_zipf_rank_frequency.png",
+        label: "1. Zipf's Law",
+        title: "Zipf Rank-Frequency Distribution (Log-Log)",
+        why: "Shows whether the corpus obeys Zipf's power law: closed-class grammatical markers occupy the top ranks while thousands of morphologically inflected forms form the long tail."
+      },
+      {
+        file: "outputs/plots/02_vocabulary_coverage_curve.png",
+        label: "2. Coverage Curve",
+        title: "Cumulative Vocabulary Coverage Curve",
+        why: "Illustrates how many unique word types are required to cover 10%, 25%, 50%, 90%, and 95% of all tokens—demonstrating why subword BPE/FastText embeddings are ideal for Telugu in Phase 2."
+      },
+      {
+        file: "outputs/plots/03_top30_words_raw_vs_clean.png",
+        label: "3. Top 30 Words",
+        title: "Top 30 Tokens: Raw Whitespace vs. Cleaned Telugu",
+        why: "Contrasts noisy raw tokens ('-', '.', 'ఉంది.') against clean Telugu lexical words ('ఈ', 'ఒక', 'కూడా', 'లో', 'మరియు')."
+      },
+      {
+        file: "outputs/plots/04_word_length_distribution.png",
+        label: "4. Word Length",
+        title: "Unicode Code Points vs. Visual Aksharas",
+        why: "Shows why measuring only Unicode code points overstates Telugu word length by ~2x compared to true syllabic grapheme clusters (aksharas)."
+      },
+      {
+        file: "outputs/plots/05_sentence_length_distribution.png",
+        label: "5. Sentence Length",
+        title: "Sentence Length Distribution (Words per Sentence)",
+        why: "Displays sentence length spread across segmented Wikipedia and Indic web/news prose."
+      },
+      {
+        file: "outputs/plots/06_cleaning_funnel.png",
+        label: "6. Cleaning Funnel",
+        title: "Token, Vocabulary & Paragraph Filtering Funnel",
+        why: "Shows exact reductions from removing <80% Indic lines, exact duplicate paragraphs, and attached punctuation."
+      }
+    ];
+
+    const LAB_PRESETS = [
+      "డా. రాధాకృష్ణన్ మరియు కె. వి. రావు ఈ సదస్సులో మాట్లాడారు. Prof. శర్మ U.S. నుండి వచ్చారు. ఇది చాలా ఉపయోగకరమైన చర్చ!",
+      'గత ఏడాది వృద్ధి రేటు 7.5% గా ఉంది. ఆమె నవ్వుతూ "నేను వస్తాను." అని చెప్పింది (అందరూ సంతోషించారు.)',
+      "అతను కాసేపు ఆలోచించి... చివరికి సమాధానం చెప్పాడు. మీరు నిజంగా వెళ్తున్నారా?! అవును!!"
+    ];
+
+    function switchView(viewId, btn) {
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + viewId).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeBtn").textContent = isDark ? "Switch to Dark Mode" : "Switch to Light Mode";
+    }
+
+    function renderBar(label, valText, pct, colorVar) {
+      return `
+        <div class="bar-row">
+          <div class="bar-meta"><span>${label}</span><span>${valText}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(1, pct))}%; background:var(${colorVar});"></div></div>
+        </div>`;
+    }
+
+    function initApp(d) {
+      DATA = d;
+      const acq = d.acquisition;
+      const comp = d.comparison;
+      const seg = d.segmentation;
+      const len = d.length_stats;
+      const noise = d.noise;
+
+      document.getElementById("brandLangTag").textContent = `${d.language.name} • ${d.language.iso_639_1}`;
+      document.getElementById("brandTitle").textContent = d.project.short_title || "NLP Phase-1 Workbench";
+      document.getElementById("brandSubtitle").textContent = `${acq.actual_mb} MB Corpus • Generated ${d.generated_at}`;
+      document.getElementById("topBadges").innerHTML = `
+        <span class="badge">${d.language.name} (${d.language.iso_639_1}) &bull; U+${d.language.unicode_block_start}–U+${d.language.unicode_block_end}</span>
+        <span class="badge">UTF-8 &bull; Unix LF Verified</span>
+        <span class="badge">Unit Tests: ${d.tests.passed}/${d.tests.total} Passed</span>
+        <span class="badge">${acq.actual_mb} MB Acquired</span>
+      `;
+
+      const kpis = [
+        { label: "Corpus Size", val: `${acq.actual_mb} MB`, desc: `${(acq.sources.wikipedia.paragraphs + acq.sources.indic_web.paragraphs).toLocaleString()} raw paragraphs` },
+        { label: "Clean Tokens (N)", val: comp.total_tokens_N.clean.toLocaleString(), desc: `${comp.total_tokens_N.delta_pct.toFixed(2)}% vs. raw` },
+        { label: "Clean Vocab (V)", val: comp.vocab_size_V.clean.toLocaleString(), desc: `${comp.vocab_size_V.delta_pct.toFixed(2)}% noise removed` },
+        { label: "Final Sentences", val: seg.total_sentences.toLocaleString(), desc: `${seg.avg_sentences_per_paragraph.toFixed(2)} sent/paragraph` },
+        { label: "Zipf Fit (Clean)", val: `α = ${d.zipf.clean.alpha.toFixed(3)}`, desc: `R² = ${d.zipf.clean.r_squared.toFixed(3)}` },
+        { label: "Akshara Ratio", val: `${len.code_points_per_akshara_ratio.toFixed(2)}×`, desc: `${len.word_length_code_points.mean.toFixed(2)} cp / ${len.word_length_aksharas.mean.toFixed(2)} aksharas` }
+      ];
+      document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
+        <div class="kpi-card">
+          <span class="kpi-label">${k.label}</span>
+          <strong class="kpi-val">${k.val}</strong>
+          <span class="kpi-desc">${k.desc}</span>
+        </div>`).join("");
+
+      const steps = [
+        { num: "Step 01", name: "Acquire", title: "1. Multi-Source Streaming Acquisition", body: `Streamed ${acq.actual_mb} MB (${acq.actual_bytes.toLocaleString()} bytes) from ${acq.sources.wikipedia.dataset} (${acq.sources.wikipedia.paragraphs.toLocaleString()} paras) and ${acq.sources.indic_web.dataset} (${acq.sources.indic_web.paragraphs.toLocaleString()} paras).`, href: "outputs/metrics/acquisition_summary.json", linkText: "Inspect acquisition_summary.json" },
+        { num: "Step 02", name: "Standardize", title: "2. File Type, UTF-8 & Unix LF Verification", body: `Verified via Unix file, iconv, and dos2unix: ${d.encoding.after.bytes.toLocaleString()} bytes, ${d.encoding.after.lines.toLocaleString()} lines, 0 CRLF endings, and 0 BOM bytes.`, href: "outputs/logs/encoding_verification.log", linkText: "View encoding_verification.log" },
+        { num: "Step 03", name: "Raw Baseline", title: "3. Raw Whitespace Type-Token Baseline", body: `Raw corpus had ${comp.total_tokens_N.raw.toLocaleString()} tokens and ${comp.vocab_size_V.raw.toLocaleString()} types (TTR = ${comp.ttr.raw.toFixed(5)}, Hapax = ${comp.hapax_pct_vocab.raw.toFixed(2)}%).`, href: "outputs/metrics/raw_metrics.json", linkText: "Inspect raw_metrics.json" },
+        { num: "Step 04", name: "Noise Audit", title: "4. Automated Noise Diagnosis", body: `Detected ${noise.attached_punctuation.count.toLocaleString()} attached-punctuation tokens (${noise.attached_punctuation.pct_of_tokens}%), ${noise.foreign_and_latin_scripts.latin_tokens_count.toLocaleString()} Latin tokens, and ${noise.duplicate_paragraphs.count.toLocaleString()} duplicate paragraphs.`, href: "outputs/metrics/noise_audit.json", linkText: "Inspect noise_audit.json" },
+        { num: "Step 05", name: "Clean & NFC", title: "5. Iterative Telugu Normalization & Filtering", body: `Kept ${comp.cleaning_funnel.kept_lines.toLocaleString()} lines (${comp.cleaning_funnel.retention_lines_pct}%), preserved ${noise.unicode_and_whitespace_issues.valid_internal_zwj_zwnj.toLocaleString()} internal ZWJ/ZWNJ conjuncts, and cut vocabulary inflation by ${Math.abs(comp.vocab_size_V.delta_pct).toFixed(2)}%.`, href: "outputs/metrics/raw_vs_clean_comparison.json", linkText: "Inspect raw_vs_clean_comparison.json" },
+        { num: "Step 06", name: "Segment", title: "6. Rule-Based Sentence Segmentation", body: `Split ${seg.total_paragraphs.toLocaleString()} paragraphs into ${seg.total_sentences.toLocaleString()} clean sentences (one per line) while protecting honorifics, initials, decimals, and quotes.`, href: "data/final/corpus_sentences_clean.txt", linkText: "Open corpus_sentences_clean.txt" },
+        { num: "Step 07", name: "Stats & Plots", title: "7. Word/Sentence Length & 300-DPI Plots", body: `Computed distributions in both Unicode code points (${len.word_length_code_points.mean.toFixed(2)} mean) and visual aksharas (${len.word_length_aksharas.mean.toFixed(2)} mean) plus 6 high-DPI charts.`, href: "outputs/metrics/length_stats.json", linkText: "Inspect length_stats.json" },
+        { num: "Step 08", name: "Report & PDF", title: "8. Scientific Report & Printable PDF", body: `Generated Markdown, interactive HTML, and printable PDF reports with all verified tables, terminal logs, linguistic inferences, and ${d.tests.passed}/${d.tests.total} passing unit tests.`, href: "report/Phase1_Final_Report.pdf", linkText: "Download Phase1_Final_Report.pdf" }
+      ];
+      window.__STEPS__ = steps;
+      document.getElementById("stepperButtons").innerHTML = steps.map((s, i) => `
+        <button class="step-btn ${i===0?'active':''}" onclick="selectStep(${i})">
+          <span class="step-num">${s.num}</span><span class="step-name">${s.name}</span>
+        </button>`).join("");
+      selectStep(0);
+
+      document.getElementById("sourceBars").innerHTML =
+        renderBar(`Encyclopedic (${acq.sources.wikipedia.dataset})`, `${acq.sources.wikipedia.share_pct}% (${(acq.sources.wikipedia.bytes/1048576).toFixed(2)} MB)`, acq.sources.wikipedia.share_pct, "--clean-bar") +
+        (acq.sources.indic_web.bytes > 0
+          ? renderBar(`Web / News (${acq.sources.indic_web.dataset})`, `${acq.sources.indic_web.share_pct}% (${(acq.sources.indic_web.bytes/1048576).toFixed(2)} MB)`, acq.sources.indic_web.share_pct, "--raw-bar")
+          : `<p style="margin:8px 0 0; font-size:0.86rem; color:var(--muted);">Acquired cleanly from a single ~97.5 MB Hugging Face Parquet shard without multi-GB full dataset downloads.</p>`);
+
+      const cov50 = d.coverage_thresholds["50"];
+      const cov95 = d.coverage_thresholds["95"];
+      document.getElementById("quickTakeaways").innerHTML = `
+        <li><strong>Head-Heavy Function Words:</strong> Just <strong>${cov50.types_required.toLocaleString()}</strong> clean words (${cov50.vocab_pct.toFixed(2)}% of <em>V</em>) cover <strong>50%</strong> of all corpus tokens.</li>
+        <li><strong>Agglutinative Long Tail:</strong> Reaching <strong>95%</strong> token coverage requires <strong>${cov95.types_required.toLocaleString()}</strong> types (${cov95.vocab_pct.toFixed(2)}% of <em>V</em>), motivating subword BPE/FastText in Phase 2.</li>
+        <li><strong>Vocabulary Hygiene:</strong> Stripping punctuation &amp; foreign noise trimmed <em>V</em> by <strong>${Math.abs(comp.vocab_size_V.delta_pct).toFixed(2)}%</strong> while preserving <strong>${comp.cleaning_funnel.retention_bytes_pct}%</strong> of text bytes.</li>
+        <li><strong>Syllabic Density:</strong> Telugu words average <strong>${len.word_length_code_points.mean.toFixed(2)}</strong> code points vs. <strong>${len.word_length_aksharas.mean.toFixed(2)}</strong> visual aksharas (<strong>${len.code_points_per_akshara_ratio.toFixed(2)}×</strong>).</li>
+      `;
+
+      // Noise & Cleaning View
+      const nItems = [
+        { label: "Attached Punctuation Tokens", val: `${noise.attached_punctuation.count.toLocaleString()} (${noise.attached_punctuation.pct_of_tokens}%)`, pct: noise.attached_punctuation.pct_of_tokens * 3 },
+        { label: "Latin / English Tokens", val: `${noise.foreign_and_latin_scripts.latin_tokens_count.toLocaleString()} (${noise.foreign_and_latin_scripts.latin_pct_of_tokens}%)`, pct: noise.foreign_and_latin_scripts.latin_pct_of_tokens * 8 },
+        { label: "ASCII Numeric Tokens", val: `${noise.numeric_tokens.ascii_digit_tokens.toLocaleString()} (${noise.numeric_tokens.ascii_pct_of_tokens}%)`, pct: noise.numeric_tokens.ascii_pct_of_tokens * 8 },
+        { label: "Exact Duplicate Lines", val: `${noise.duplicate_paragraphs.count.toLocaleString()} (${noise.duplicate_paragraphs.pct_of_lines}%)`, pct: noise.duplicate_paragraphs.pct_of_lines * 8 }
+      ];
+      document.getElementById("noiseBars").innerHTML = nItems.map(x => renderBar(x.label, x.val, x.pct, "--raw-bar")).join("");
+
+      const fn = comp.cleaning_funnel;
+      const totL = fn.initial_lines || 1;
+      document.getElementById("funnelBars").innerHTML =
+        renderBar("Initial Standardized Lines", fn.initial_lines.toLocaleString(), 100, "--muted") +
+        renderBar("Dropped: Empty After Markup Strip", fn.dropped_empty_after_noise_strip.toLocaleString(), (fn.dropped_empty_after_noise_strip / totL) * 100, "--raw-bar") +
+        renderBar("Dropped: <80% Telugu Script", fn.dropped_low_indic_script_ratio.toLocaleString(), (fn.dropped_low_indic_script_ratio / totL) * 100, "--raw-bar") +
+        renderBar("Dropped: Exact Duplicate Lines", fn.dropped_exact_duplicates.toLocaleString(), (fn.dropped_exact_duplicates / totL) * 100, "--raw-bar") +
+        renderBar("Final Kept Clean Paragraphs", `${fn.kept_lines.toLocaleString()} (${fn.retention_lines_pct}%)`, fn.retention_lines_pct, "--clean-bar");
+
+      document.getElementById("noiseExamples").innerHTML = `
+        <div class="step-detail"><h3>Attached Punctuation</h3><p>${noise.attached_punctuation.top_20_examples.slice(0, 8).map(x => `<code>${x.token}</code>`).join(" ")}</p></div>
+        <div class="step-detail"><h3>Latin / English Tokens</h3><p>${noise.foreign_and_latin_scripts.top_20_latin_examples.slice(0, 8).map(x => `<code>${x.token}</code>`).join(" ")}</p></div>
+        <div class="step-detail"><h3>Numeric Tokens (ASCII &amp; Telugu)</h3><p>${noise.numeric_tokens.top_10_ascii_examples.slice(0, 6).map(x => `<code>${x.token}</code>`).join(" ")} ${noise.numeric_tokens.top_10_native_examples.slice(0, 4).map(x => `<code>${x.token}</code>`).join(" ")}</p></div>
+      `;
+
+      // Coverage Bars
+      const maxVocab = comp.vocab_size_V.raw || 1;
+      document.getElementById("coverageBars").innerHTML = ["10", "25", "50", "75", "90", "95", "99"].map(th => {
+        const c = comp.coverage_comparison[th];
+        return `
+          <div class="cov-row">
+            <div class="cov-pair">
+              <strong>${th}% Cov.</strong>
+              <div class="cov-bars">
+                <div class="cov-mini"><span style="width:42px;">Raw</span><div class="bar-track"><div class="bar-fill" style="width:${(c.raw_types/maxVocab)*100}%; background:var(--raw-bar);"></div></div><span>${c.raw_types.toLocaleString()}</span></div>
+                <div class="cov-mini"><span style="width:42px;">Clean</span><div class="bar-track"><div class="bar-fill" style="width:${(c.clean_types/maxVocab)*100}%; background:var(--clean-bar);"></div></div><span>${c.clean_types.toLocaleString()} (${c.types_delta_pct}%)</span></div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      // Longest words
+      document.getElementById("longestWordsBody").innerHTML = len.longest_words.map((w, i) => `
+        <tr><td>${i + 1}</td><td><strong>${w.word}</strong></td><td>${w.code_points}</td><td>${w.aksharas}</td></tr>`).join("");
+
+      // Role dropdown + top 50 table
+      const roles = Array.from(new Set((d.clean_top50 || d.clean_top30).map(x => x.role))).sort();
+      const roleSel = document.getElementById("roleFilter");
+      roles.forEach(r => { const o = document.createElement("option"); o.value = r; o.textContent = r; roleSel.appendChild(o); });
+      renderWordTable();
+
+      // Plots
+      document.getElementById("plotTabs").innerHTML = PLOTS.map((p, i) => `
+        <button class="tab-btn ${i===0?'active':''}" onclick="selectPlot(${i})">${p.label}</button>`).join("");
+      selectPlot(0);
+
+      // Segmenter Lab & Corpus Sample
+      loadLabPreset(0);
+      renderCorpusSegSample();
+    }
+
+    function selectStep(idx) {
+      const s = window.__STEPS__[idx];
+      if (!s) return;
+      document.querySelectorAll(".step-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      document.getElementById("stepDetail").innerHTML = `<h3>${s.title}</h3><p style="margin:0 0 10px;">${s.body}</p><a href="${s.href}">${s.linkText} &rarr;</a>`;
+    }
+
+    function selectPlot(idx) {
+      const p = PLOTS[idx];
+      document.querySelectorAll("#plotTabs .tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      document.getElementById("activePlotImg").src = p.file;
+      document.getElementById("activePlotCaption").innerHTML = `<strong>${p.title}:</strong> ${p.why}`;
+    }
+
+    function switchWordMode(mode) {
+      activeWordMode = mode;
+      document.getElementById("btnShowClean").classList.toggle("active", mode === "clean");
+      document.getElementById("btnShowRaw").classList.toggle("active", mode === "raw");
+      document.getElementById("roleFilter").style.display = mode === "clean" ? "" : "none";
+      renderWordTable();
+    }
+
+    function renderWordTable() {
+      if (!DATA) return;
+      const q = (document.getElementById("wordSearchInput").value || "").trim().toLowerCase();
+      const roleQ = document.getElementById("roleFilter").value;
+      const head = document.getElementById("wordTableHead");
+      const body = document.getElementById("wordTableBody");
+      if (activeWordMode === "clean") {
+        const list = DATA.clean_top50 || DATA.clean_top30;
+        head.innerHTML = "<tr><th>#</th><th>Telugu Word</th><th>Freq</th><th>Rel %</th><th>Grammatical Role &amp; Gloss</th></tr>";
+        body.innerHTML = list.filter(r => (!roleQ || r.role === roleQ) && (!q || r.word.toLowerCase().includes(q) || r.gloss.toLowerCase().includes(q) || r.role.toLowerCase().includes(q)))
+          .map(r => `<tr><td>${r.rank}</td><td><strong>${r.word}</strong></td><td>${r.frequency.toLocaleString()}</td><td>${r.relative_pct.toFixed(3)}%</td><td><span class="pill">${r.role}</span> <span style="color:var(--muted);font-size:0.82rem;">(${r.gloss})</span></td></tr>`).join("");
+      } else {
+        const list = DATA.raw_top50 || DATA.raw_top25;
+        head.innerHTML = "<tr><th>#</th><th>Raw Token</th><th>Freq</th><th>Rel %</th><th>Tag</th></tr>";
+        body.innerHTML = list.filter(r => !q || r.word.toLowerCase().includes(q))
+          .map(r => `<tr><td>${r.rank}</td><td><code>${r.word}</code></td><td>${r.frequency.toLocaleString()}</td><td>${r.relative_pct.toFixed(3)}%</td><td>${/[.,:\-!?]/.test(r.word) ? '<span class="pill pill-warn">Punctuation Artifact</span>' : '<span class="pill">Word</span>'}</td></tr>`).join("");
+      }
+    }
+
+    function loadLabPreset(idx) {
+      document.getElementById("labInput").value = LAB_PRESETS[idx];
+      runLiveLab();
+    }
+
+    function jsSegmentTelugu(text) {
+      const DOT = "\uE000DOT\uE000", ELL = "\uE000ELL\uE000";
+      let t = text.replace(/\s+/g, " ").trim();
+      if (!t) return [];
+      t = t.replace(/(?<=\d)\.(?=\d)/g, DOT)
+           .replace(/\.{3,}|…/g, ELL)
+           .replace(/(^|[\s(\["'])(Dr|Prof|Mr|Mrs|Ms|Sri|U\.S|U\.K|డా|ప్రొ|శ్రీ|కి\.మీ|క్రీ\.శ|నెం|రూ)\.(?=\s|$)/gi, (_, p, a) => p + a.replace(/\./g, DOT) + DOT)
+           .replace(/(^|[\s(\["'])([A-Za-z])\.(?=\s+[A-Za-z])/g, `$1$2${DOT}`)
+           .replace(/(^|[\s(\["'])([\u0C05-\u0C39][\u0C3E-\u0C4D]?)\.(?=\s+[\u0C00-\u0C7F])/g, `$1$2${DOT}`);
+      const parts = t.split(/([.?!।॥]+["'”’)\]]*)(?=\s+|$)/);
+      const out = [];
+      for (let i = 0; i < parts.length; i += 2) {
+        const cand = ((parts[i] || "") + (parts[i + 1] || "")).replaceAll(DOT, ".").replaceAll(ELL, "...").trim();
+        if (cand.length >= 3) out.push(cand);
+      }
+      return out;
+    }
+
+    function runLiveLab() {
+      const txt = document.getElementById("labInput").value;
+      const sents = jsSegmentTelugu(txt);
+      document.getElementById("labSentCount").textContent = sents.length;
+      document.getElementById("labSentList").innerHTML = sents.map(s => `<li>${s}</li>`).join("");
+
+      const words = (txt.match(/[\u0C00-\u0C65\u0C70-\u0C7F]+/g) || []).slice(0, 18);
+      const seg = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("te", { granularity: "grapheme" }) : null;
+      document.getElementById("labWordChips").innerHTML = words.map(w => {
+        const ak = seg ? Array.from(seg.segment(w)).length : w.length;
+        return `<div class="word-chip"><strong>${w}</strong><span>${w.length} code pts &bull; ${ak} aksharas</span></div>`;
+      }).join("");
+    }
+
+    function renderCorpusSegSample() {
+      if (!DATA || !DATA.segmentation.sample_segmentations.length) return;
+      const samples = DATA.segmentation.sample_segmentations;
+      const item = samples[segIdx % samples.length];
+      document.getElementById("corpusSegContainer").innerHTML = `
+        <div class="sent-out" style="margin-bottom:12px;">
+          <strong>Input Paragraph (${(segIdx % samples.length) + 1}/${samples.length}):</strong>
+          <p style="margin:6px 0 0; font-size:0.92rem;">${item.paragraph}</p>
+        </div>
+        <div class="sent-out">
+          <strong>Segmented Output (${item.sentences.length} sentences):</strong>
+          <ol>${item.sentences.map(s => `<li>${s}</li>`).join("")}</ol>
+        </div>`;
+    }
+
+    function cycleSegSample() { segIdx += 1; renderCorpusSegSample(); }
+
+    if (DATA) initApp(DATA);
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hp\.gemini\antigravity\scratch\nlp-el-phase1\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hp\.gemini\antigravity\scratch\nlp-el-phase1
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 20 items
+
+tests/test_cleaner.py::test_preserves_internal_zwj_and_zwnj PASSED       [  5%]
+tests/test_cleaner.py::test_strips_stray_invisible_and_boundary_zwj PASSED [ 10%]
+tests/test_cleaner.py::test_nfc_normalization_applied PASSED             [ 15%]
+tests/test_cleaner.py::test_removes_html_urls_citations_and_emojis PASSED [ 20%]
+tests/test_cleaner.py::test_filters_english_and_low_indic_ratio_lines PASSED [ 25%]
+tests/test_cleaner.py::test_preserves_sentence_ending_punctuation_while_normalizing PASSED [ 30%]
+tests/test_segmenter.py::test_01_basic_telugu_multi_sentence PASSED      [ 35%]
+tests/test_segmenter.py::test_02_telugu_honorific_doctor_abbreviation PASSED [ 40%]
+tests/test_segmenter.py::test_03_telugu_sri_and_prof_abbreviations PASSED [ 45%]
+tests/test_segmenter.py::test_04_english_honorifics_inside_telugu_prose PASSED [ 50%]
+tests/test_segmenter.py::test_05_multi_dot_telugu_abbreviations PASSED   [ 55%]
+tests/test_segmenter.py::test_06_multi_dot_latin_abbreviations PASSED    [ 60%]
+tests/test_segmenter.py::test_07_telugu_single_akshara_initials PASSED   [ 65%]
+tests/test_segmenter.py::test_08_latin_initials_in_mixed_text PASSED     [ 70%]
+tests/test_segmenter.py::test_09_decimals_percentages_and_versions PASSED [ 75%]
+tests/test_segmenter.py::test_10_ellipses_do_not_create_empty_fragments PASSED [ 80%]
+tests/test_segmenter.py::test_11_repeated_question_and_exclamation_marks PASSED [ 85%]
+tests/test_segmenter.py::test_12_quoted_speech_and_parentheses_attached PASSED [ 90%]
+tests/test_segmenter.py::test_13_secondary_danda_terminator_supported PASSED [ 95%]
+tests/test_segmenter.py::test_14_drops_degenerate_fragments PASSED       [100%]
+
+============================= 20 passed in 0.44s ==============================
+

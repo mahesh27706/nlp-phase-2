@@ -1,0 +1,9 @@
+2026-12-01 12:28:28 | INFO    | 12_phase2_ner | Loaded Naamapadam Telugu NER: train=15,000, val=2,000, test=847
+2026-12-01 12:29:08 | INFO    | 12_phase2_ner | [BiLSTM-CRF (Word2Vec Skip-gram Init)] Epoch 1/5 | loss=5.7188 | val_micro_f1=60.45%
+2026-12-01 12:29:46 | INFO    | 12_phase2_ner | [BiLSTM-CRF (Word2Vec Skip-gram Init)] Epoch 2/5 | loss=3.1016 | val_micro_f1=65.52%
+2026-12-01 12:30:24 | INFO    | 12_phase2_ner | [BiLSTM-CRF (Word2Vec Skip-gram Init)] Epoch 3/5 | loss=2.1285 | val_micro_f1=64.16%
+2026-12-01 12:31:03 | INFO    | 12_phase2_ner | [BiLSTM-CRF (Word2Vec Skip-gram Init)] Epoch 4/5 | loss=1.5985 | val_micro_f1=62.96%
+2026-12-01 12:31:43 | INFO    | 12_phase2_ner | [BiLSTM-CRF (Word2Vec Skip-gram Init)] Epoch 5/5 | loss=1.2222 | val_micro_f1=63.72%
+2026-12-01 12:31:44 | INFO    | 12_phase2_ner | [BiLSTM-CRF (Word2Vec Skip-gram Init)] TEST Micro-F1=72.97% | Macro-F1=69.76% | PER=77.96%, LOC=75.23%, ORG=56.08% (192.72s)
+2026-12-01 12:31:44 | INFO    | 12_phase2_ner | Running NER inference over 15,000 Phase-1 cleaned sentences ...
+2026-12-01 12:31:54 | INFO    | 12_phase2_ner | Saved NER ablation & Phase-1 entity extraction to C:\Users\Manoj\OneDrive\Documents\nlp-el-phase1\nlp-el-phase1\outputs\phase2\metrics\ner_summary.json
